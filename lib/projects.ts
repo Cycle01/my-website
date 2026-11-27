@@ -36,6 +36,9 @@ export interface Screenshot {
   src: string
   alt: string
   caption: string
+  /** Pixel size; the Tab Grouper popup shots (780 × 1280) leave it out. */
+  width?: number
+  height?: number
 }
 
 export interface Extension {
@@ -46,7 +49,7 @@ export interface Extension {
   highlights: string[]
   link: string
   icon?: string
-  /** Real screenshots. When empty, the section renders a UI recreation instead. */
+  /** Real screenshots from the extension's store listing. */
   screenshots: Screenshot[]
 }
 
@@ -136,7 +139,7 @@ export const archiveProjects: ArchiveProject[] = [
   {
     title: "Spidey Game",
     description:
-      "One very large spider in a checkered test room. A creature experiment built to see how unsettling eight legs could look, and nothing more.",
+      "A project based on multiple-leg IK in Unreal Engine, featuring a spider.",
     image: asset("/images/spidey-game.webp"),
     tags: ["Unreal Engine 5", "Blueprints", "Creature"],
     clip: {
@@ -147,7 +150,7 @@ export const archiveProjects: ArchiveProject[] = [
   {
     title: "Finding the Moose Man",
     description:
-      "A foggy cryptid hunt through dense wilderness. Abandoned campsites, unsettling encounters, and a legend that may or may not be real.",
+      "A game I made for fun for my friend, about the old meme from that GTA clip about the Moose Man.",
     image: asset("/images/finding-the-moose-man.webp"),
     tags: ["Unreal Engine 5", "C++", "Exploration"],
     clip: {
@@ -158,7 +161,7 @@ export const archiveProjects: ArchiveProject[] = [
   {
     title: "VORE",
     description:
-      "A slick, retro-style zombie shooter: fast, simple, arcade-style waves of the undead.",
+      "A retro-style zombie shooter with arcade waves.",
     image: asset("/images/vore.webp"),
     tags: ["Unreal Engine 5", "Blueprints", "Shooter"],
     clip: {
@@ -170,7 +173,7 @@ export const archiveProjects: ArchiveProject[] = [
   {
     title: "Undercover: Homefront",
     description:
-      "Born from playing around with ideas in the engine and seeing what stuck. A small experiment that got shared with the IndieDev community.",
+      "Something I made while playing around in the engine. I shared it on r/IndieDev.",
     tags: ["Unreal Engine 5", "Experiment"],
     clip: {
       url: "https://www.reddit.com/r/IndieDev/comments/1o5jl4e/i_was_playing_around_with_things_and_made_this/",
@@ -200,7 +203,7 @@ export const flingIt = {
     "Timing Assist",
   ],
   /** Store links render as buttons once added, e.g. { label: "Google Play", href: "https://..." }. */
-  storeLinks: [] as { label: string; href: string }[],
+  storeLinks: [{ label: "Get it on Google Play", href: "https://play.google.com/store/apps/details?id=com.flingit.app" }] as { label: string; href: string }[],
 }
 
 export const extensions: Extension[] = [
@@ -217,8 +220,23 @@ export const extensions: Extension[] = [
       "Custom filter rules, whitelist and settings backup",
     ],
     link: "https://chromewebstore.google.com/detail/adblock-pro-%E2%80%94-advanced-ad/klpcajkjnlgfnjkhndbcjiahoceehhff",
-    icon: asset("/images/extensions/adblock-pro-icon.png"),
-    screenshots: [],
+    icon: asset("/images/extensions/adblock-pro-logo.png"),
+    screenshots: [
+      {
+        src: asset("/images/extensions/adblock-pro-youtube.webp"),
+        alt: "AdBlock Pro open on a YouTube video page, counting the ads, trackers and YouTube ads it blocked",
+        caption: "On YouTube",
+        width: 1154,
+        height: 594,
+      },
+      {
+        src: asset("/images/extensions/adblock-pro-ebay.webp"),
+        alt: "AdBlock Pro open on eBay",
+        caption: "On eBay",
+        width: 1154,
+        height: 594,
+      },
+    ],
   },
   {
     slug: "ai-tab-grouper-pro",
@@ -234,7 +252,7 @@ export const extensions: Extension[] = [
       "Time tracker, weekly report and heatmap",
     ],
     link: "https://chromewebstore.google.com/detail/ai-tab-grouper-pro/ggodahlklmpabghiadjdfoaieidpklhg",
-    icon: asset("/images/extensions/tab-grouper-icon.png"),
+    icon: asset("/images/extensions/tab-grouper-logo.png"),
     screenshots: [
       {
         src: asset("/images/extensions/tab-grouper-groups.webp"),
@@ -261,12 +279,28 @@ export const extensions: Extension[] = [
       "Median price, review velocity and release timing, with CSV export",
     ],
     link: "https://chromewebstore.google.com/detail/indie-radar/lajdnbaikpkfogoiingibfmkmajbneml",
-    screenshots: [],
+    icon: asset("/images/extensions/indie-radar-logo.png"),
+    screenshots: [
+      {
+        src: asset("/images/extensions/indie-radar-steam.webp"),
+        alt: "Indie Radar's live radar of offers, open on a Steam store page",
+        caption: "On a Steam store page",
+        width: 1154,
+        height: 594,
+      },
+      {
+        src: asset("/images/extensions/indie-radar-genre.webp"),
+        alt: "Indie Radar's competition dashboard for a whole Steam genre",
+        caption: "Researching a genre",
+        width: 1154,
+        height: 594,
+      },
+    ],
   },
 ]
 
 export const studioStats = [
-  { value: releasedGames.length, label: "Games released", sub: "PC · Fling It coming to mobile" },
+  { value: releasedGames.length + 1, label: "Games released", sub: "PC, plus Fling It on mobile" },
   { value: extensions.length, label: "Chrome extensions" },
   { value: archiveProjects.length, label: "Archived for fun" },
   { value: 1, label: "Sequel in the works" },
