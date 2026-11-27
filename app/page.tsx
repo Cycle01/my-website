@@ -1,33 +1,76 @@
-import "./studio.css"
-import { AmbientBackground } from "@/components/studio/ambient-background"
-import { StudioNav } from "@/components/studio/studio-nav"
-import { StudioHero } from "@/components/studio/studio-hero"
-import { GamesShowcase } from "@/components/studio/games-showcase"
-import { StillsGallery } from "@/components/studio/stills-gallery"
-import { SkillsSection } from "@/components/studio/skills-section"
-import { StudioIntro } from "@/components/studio/studio-intro"
-import { StudioContact } from "@/components/studio/studio-contact"
-import { StudioMotion } from "@/components/studio/studio-motion"
-import { HashRedirect } from "@/components/studio/hash-redirect"
+import type { CSSProperties } from "react"
+import "./studio-file.css"
+import { AboutSheet } from "@/components/studio-file/about"
+import { ArchiveSheet } from "@/components/studio-file/archive"
+import { ContactSheet } from "@/components/studio-file/contact"
+import { FolderController } from "@/components/studio-file/controller"
+import { CoverSheet } from "@/components/studio-file/cover-sheet"
+import { FlingItSheet } from "@/components/studio-file/fling-it"
+import { TabStrip } from "@/components/studio-file/folder"
+import { ForMomSheet } from "@/components/studio-file/for-mom"
+import { GamesSheet } from "@/components/studio-file/games"
+import { JamsSheet } from "@/components/studio-file/jams"
+import { NotesSheet } from "@/components/studio-file/notes"
+import { NowSheet } from "@/components/studio-file/now"
+import { PhotosSheet } from "@/components/studio-file/photos"
+import { PropDefs } from "@/components/studio-file/props"
+import { ToolsSheet } from "@/components/studio-file/tools"
+import { asset } from "@/lib/asset"
+import { forMom } from "@/lib/studio-file"
 
-export default function StudioPage() {
+/* Texture paths live here because CSS url() doesn't get the GitHub Pages base path. */
+const textures = {
+  "--tex-page": `url(${asset("/images/file/page.webp")})`,
+  "--tex-manila": `url(${asset("/images/file/manila.webp")})`,
+  "--tex-rice": `url(${asset("/images/file/ricepaper.webp")})`,
+  "--tex-page-dark": `url(${asset("/images/file/page-dark.webp")})`,
+  "--tex-rice-dark": `url(${asset("/images/file/ricepaper-dark.webp")})`,
+} as CSSProperties
+
+/*
+  Cycle's Studios, kept as a studio file. The paper is the whole page: one
+  sheet per section, each with its divider tab, and the dividers pinned along
+  the top edge so you can jump anywhere.
+*/
+export default function StudioFilePage() {
   return (
-    <div id="studio-root" className="studio-theme relative min-h-screen">
-      <HashRedirect />
-      <StudioMotion />
-      <AmbientBackground />
-      <a href="#games" className="sr-only z-[80] bg-foreground px-4 py-3 text-background focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
-        Skip to games
+    <div className="sf" style={textures}>
+      <PropDefs />
+      <FolderController />
+      <a href="#now" className="sf-skip">
+        Skip to the first section
       </a>
-      <StudioNav />
-      <main className="relative z-10">
-        <StudioHero />
-        <GamesShowcase />
-        <StillsGallery />
-        <SkillsSection />
-        <StudioIntro />
+      <TabStrip />
+
+      <main id="main">
+        {/* The first page slides over the cover; they share this box so the cover only waits while it does. */}
+        <div className="sf-opening">
+          <CoverSheet />
+          <NowSheet />
+        </div>
+        <GamesSheet />
+        <FlingItSheet />
+        <PhotosSheet />
+        <ArchiveSheet />
+        <JamsSheet />
+        <ToolsSheet />
+        <AboutSheet />
+        <NotesSheet />
+        <ForMomSheet />
+        <ContactSheet />
       </main>
-      <StudioContact />
+
+      <footer className="sf-end">
+        <p className="sf-end-zh sf-brush" lang="zh-Hans">
+          {forMom.signoff.zh}
+        </p>
+        <p>
+          © {new Date().getFullYear()} Cycle&apos;s Studios ·{" "}
+          <a href="#top" className="sf-link">
+            Back to top ↑
+          </a>
+        </p>
+      </footer>
     </div>
   )
 }

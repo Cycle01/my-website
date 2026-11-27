@@ -1,0 +1,2719 @@
+/*
+  Studio file: the site as a file of printed pages. The paper is the whole
+  page; each section is a sheet with its own divider tab sticking up from its
+  top edge, and the dividers are pinned along the top of the window. Every
+  class is prefixed sf-. Light falls from the top left; every shadow agrees.
+*/
+
+/* ── Tokens and the paper ─────────────────────────────────────────────────── */
+
+html {
+  background: #f3efe6;
+  scrollbar-gutter: stable;
+}
+
+.sf {
+  --paper: #f6f2ea;
+  --paper-2: #efe9de;
+  --ink: #1d1b19;
+  --ink-2: #48433d;
+  --ink-3: #7a736a;
+  --rule: #d6cebf;
+  --rule-soft: #e4ddd0;
+  --accent: #b23a2e;
+  --manila: #dbc48f;
+  --tex-paper: var(--tex-page);
+  --f-head: var(--font-sofia), "Arial Narrow", "Segoe UI", system-ui, sans-serif;
+  --f-body: var(--f-head);
+  --f-mono: var(--f-head);
+  --f-brush: var(--font-ma-shan-zheng), "KaiTi", "STKaiti", serif;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --gutter: clamp(20px, 6vw, 96px);
+  --strip-h: 58px;
+  --sheet-pt: clamp(88px, 12vh, 128px);
+  --print-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 1px 1.5px rgba(0, 0, 0, 0.16), 0 4px 8px -2px rgba(0, 0, 0, 0.16), 0 16px 26px -14px rgba(0, 0, 0, 0.42);
+  --print-shadow-up: 0 0 0 0.5px rgba(0, 0, 0, 0.1), 0 2px 3px rgba(0, 0, 0, 0.14), 0 12px 20px -4px rgba(0, 0, 0, 0.2), 0 34px 48px -18px rgba(0, 0, 0, 0.42);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  color: var(--ink);
+  font: 400 19px/1.5 var(--f-body);
+  letter-spacing: 0.006em;
+  font-kerning: normal;
+  background-color: #f3efe6;
+  background-image: var(--tex-paper);
+  background-size: 768px 768px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.sf ::selection {
+  background: rgba(255, 214, 64, 0.55);
+  color: inherit;
+}
+.sf :where(a) {
+  color: inherit;
+}
+.sf :focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.sf :where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+.sf :where(p) {
+  text-wrap: pretty;
+}
+html.sf-locked {
+  overflow: hidden;
+}
+.sf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.sf-skip {
+  position: fixed;
+  left: 12px;
+  top: -80px;
+  z-index: 100;
+  padding: 10px 14px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 13px/1 var(--f-mono);
+  text-decoration: none;
+}
+.sf-skip:focus {
+  top: 12px;
+}
+.sf-brush {
+  font-family: var(--f-brush);
+  font-weight: 400;
+}
+
+/* ── The dividers, pinned along the top edge ──────────────────────────────── */
+
+.sf-strip {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  gap: 20px;
+  height: var(--strip-h);
+  padding: 0 var(--gutter);
+  background-color: #eee8dc;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0)), var(--tex-paper);
+  background-size:
+    100% 100%,
+    768px 768px;
+  border-bottom: 1px solid rgba(70, 52, 25, 0.24);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.55),
+    0 12px 20px -16px rgba(50, 35, 15, 0.5);
+}
+.sf-strip-home {
+  flex: none;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 800 19px/1 var(--f-head);
+  letter-spacing: 0.01em;
+}
+.sf-strip-home svg {
+  width: auto;
+  height: 32px;
+}
+.sf-strip ol {
+  display: flex;
+  gap: 3px;
+  min-width: 0;
+  margin: 0 0 0 auto;
+  /* Headroom for a tab's spring as it rises; the list clips what it scrolls. */
+  padding: 6px 0 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+}
+.sf-strip ol::-webkit-scrollbar {
+  display: none;
+}
+.sf-tab {
+  position: relative;
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding: 10px 13px 11px;
+  border-radius: 7px 7px 0 0;
+  background: var(--tab);
+  color: var(--tab-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 -1px 3px rgba(40, 28, 10, 0.12);
+  filter: saturate(0.8) brightness(0.96);
+  transform: translateY(7px);
+  transition:
+    transform 0.55s cubic-bezier(0.3, 1.55, 0.5, 1),
+    filter 0.3s;
+}
+.sf-tab:hover {
+  transform: translateY(3px);
+  filter: none;
+}
+.sf-tab[aria-current] {
+  transform: none;
+  filter: none;
+}
+.sf-theme {
+  flex: none;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin: 0 -10px 0 -8px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink-2);
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.sf-theme:hover {
+  background: rgba(60, 42, 18, 0.08);
+  color: var(--ink);
+}
+.sf-theme svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.sf-theme-sun,
+[data-theme="dark"] .sf-theme-moon {
+  display: none;
+}
+[data-theme="dark"] .sf-theme-sun {
+  display: block;
+}
+.sf-tab-no {
+  font: 600 9.5px/1 var(--f-mono);
+  opacity: 0.72;
+}
+.sf-tab-label {
+  font: 700 15px/1 var(--f-head);
+  letter-spacing: 0.02em;
+}
+
+/* ── Sheets: one per section, the full width of the page ──────────────────── */
+
+.sf-anchor {
+  display: block;
+  height: 0;
+  scroll-margin-top: calc(var(--strip-h) + 40px);
+}
+.sf-sheet {
+  position: relative;
+  scroll-margin-top: calc(var(--strip-h) + 40px);
+  padding: var(--sheet-pt) var(--gutter) clamp(56px, 8vh, 96px);
+  background-color: var(--paper);
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 180px), var(--tex-paper);
+  background-size:
+    100% 100%,
+    768px 768px;
+  border-top: 1px solid rgba(80, 60, 30, 0.18);
+  /* Each sheet lies on the one before it. */
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.75),
+    0 -16px 30px -22px rgba(60, 42, 18, 0.5);
+}
+.sf-sheet:nth-of-type(odd) {
+  background-color: var(--paper-2);
+}
+.sf-sheet :is(h1, h2, h3):focus {
+  outline: none;
+}
+.sf-inner {
+  position: relative;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+/* The section's divider tab, cut at its own place along the edge. */
+.sf-divtab {
+  position: absolute;
+  top: calc(-1 * var(--sheet-pt) - 33px);
+  left: calc(var(--slot, 0) * (100% - 150px) / 10);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  height: 34px;
+  margin: 0;
+  padding: 10px 16px 0;
+  border-radius: 8px 8px 0 0;
+  background: var(--tab);
+  color: var(--tab-ink);
+  font: 700 15px/1 var(--f-head);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 -6px 12px -8px rgba(50, 35, 15, 0.45);
+}
+.sf-divtab span {
+  font: 600 10px/1 var(--f-mono);
+  opacity: 0.75;
+}
+
+.sf-titleblock {
+  position: relative;
+  margin-bottom: 46px;
+}
+.sf-titleblock h2 {
+  margin: 0;
+  font: 800 clamp(52px, 6.4vw, 100px)/0.86 var(--f-head);
+  letter-spacing: -0.018em;
+}
+.sf-dek {
+  max-width: 34em;
+  margin: 14px 0 0;
+  font: italic 400 clamp(18px, 1.6vw, 22px)/1.35 var(--f-body);
+  color: var(--ink-2);
+}
+.sf-dek.sf-brush {
+  font-style: normal;
+  font-size: 42px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  color: #a4302a;
+}
+.sf-folio {
+  margin: 64px 0 0;
+  text-align: right;
+  font: 500 11px/1 var(--f-mono);
+  letter-spacing: 0.1em;
+  color: var(--ink-3);
+}
+
+/* ── The first page: the studio, and what's in the file ───────────────────── */
+
+.sf-cover {
+  padding-top: clamp(34px, 6vh, 60px);
+  border-top: 0;
+  box-shadow: none;
+  background-color: var(--paper);
+}
+.sf-cover-contents {
+  margin-top: clamp(52px, 8vh, 90px);
+}
+.sf-contents-head {
+  margin: 0 0 12px;
+  font: 600 11px/1 var(--f-mono);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sf-contents ol {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(6, auto);
+  column-gap: 52px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sf-contents li a {
+  display: grid;
+  grid-template-columns: 26px auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 2px 10px 0;
+  border-bottom: 1px solid var(--rule);
+  text-decoration: none;
+}
+.sf-contents-no {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 20px;
+  border-radius: 2px;
+  background: var(--tab);
+  color: var(--tab-ink);
+  font: 600 10.5px/1 var(--f-mono);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.sf-contents-title {
+  font: 700 21px/1.15 var(--f-head);
+  transition: color 0.2s;
+}
+.sf-contents-dek {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: italic 400 14.5px/1.3 var(--f-body);
+  color: var(--ink-3);
+}
+.sf-contents-page {
+  font: 500 11px/1 var(--f-mono);
+  color: var(--ink-3);
+}
+.sf-contents a:hover .sf-contents-title {
+  color: var(--accent);
+}
+
+/* ── Business card in four die-cut slots ──────────────────────────────────── */
+
+.sf-cardslot {
+  position: relative;
+  width: 252px;
+  max-width: 100%;
+  margin-left: 8px;
+  transform: rotate(0.9deg);
+}
+.sf-card {
+  position: relative;
+  aspect-ratio: 3.5 / 2;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px 12px;
+  background: #fcfbf8;
+  font-family: var(--f-mono);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.1),
+    0 1px 1px rgba(0, 0, 0, 0.14),
+    0 4px 10px -3px rgba(0, 0, 0, 0.22);
+}
+.sf-card p {
+  margin: 0;
+}
+.sf-card-top {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sf-card-mark {
+  width: 13px;
+  height: 28px;
+  flex: none;
+}
+.sf-card-studio {
+  font: 800 17px/1 var(--f-head);
+  letter-spacing: 0.01em;
+}
+.sf-card-name {
+  margin-top: auto !important;
+  font: 700 22px/1 var(--f-head);
+}
+.sf-card-role {
+  margin: 3px 0 8px !important;
+  font: 400 10px/1.3 var(--f-mono);
+  color: var(--ink-3);
+  letter-spacing: 0.03em;
+}
+.sf-card-mail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font: 500 11px/1.3 var(--f-mono);
+}
+.sf-card-mail a {
+  text-decoration: none;
+}
+.sf-card-mail a:hover {
+  color: var(--accent);
+}
+.sf-card-copy {
+  flex: none;
+  padding: 4px 6px;
+  border: 1px solid rgba(29, 27, 25, 0.35);
+  border-radius: 3px;
+  background: none;
+  color: var(--ink-2);
+  font: 600 9px/1 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.sf-card-copy:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sf-card-web {
+  font: 400 10.5px/1.4 var(--f-mono);
+  color: var(--ink-3);
+}
+/* A die-cut slot: the manila between the slit and the corner lies over the card. */
+.sf-slit {
+  position: absolute;
+  z-index: 2;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 0.8px rgba(60, 40, 10, 0.38));
+}
+.sf-slit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: var(--manila);
+  background-image: var(--tex-manila);
+  background-size: 768px 768px;
+}
+.sf-slit-tl {
+  left: -5px;
+  top: -5px;
+}
+.sf-slit-tl::before {
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+.sf-slit-tr {
+  right: -5px;
+  top: -5px;
+}
+.sf-slit-tr::before {
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.sf-slit-bl {
+  left: -5px;
+  bottom: -5px;
+  filter: drop-shadow(0 -0.6px 0.8px rgba(60, 40, 10, 0.3));
+}
+.sf-slit-bl::before {
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.sf-slit-br {
+  right: -5px;
+  bottom: -5px;
+  filter: drop-shadow(0 -0.6px 0.8px rgba(60, 40, 10, 0.3));
+}
+.sf-slit-br::before {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+/* ── Type on the page ──────────────────────────────────────────────────────── */
+
+.sf-body {
+  position: relative;
+}
+.sf-body :where(p) {
+  margin: 0 0 1em;
+}
+.sf-lead {
+  max-width: 30em;
+  font-size: clamp(19px, 1.65vw, 23px);
+  line-height: 1.42;
+  letter-spacing: -0.003em;
+}
+.sf-intro {
+  max-width: 40em;
+  margin-bottom: 30px !important;
+  font-size: 18px;
+  color: var(--ink-2);
+}
+.sf-h3 {
+  margin: 52px 0 18px;
+  font: 800 32px/1 var(--f-head);
+  letter-spacing: -0.01em;
+}
+.sf-label-sm {
+  margin: 0 0 6px !important;
+  font: 600 10.5px/1.35 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sf-tags {
+  font: 400 12px/1.6 var(--f-mono);
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+
+.sf-link {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.24em;
+  text-decoration-color: rgba(29, 27, 25, 0.38);
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.sf-link:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.sf-ext {
+  display: inline-block;
+  margin-left: 0.22em;
+  transition: transform 0.3s var(--ease-out);
+}
+.sf-link:hover .sf-ext {
+  transform: translate(2px, -2px);
+}
+.sf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 28px;
+  margin-top: 24px !important;
+  font: 600 18px/1.3 var(--f-head);
+  letter-spacing: 0.01em;
+}
+
+.sf-facts {
+  margin: 24px 0;
+  border-top: 1px solid var(--rule);
+}
+.sf-facts > div {
+  display: grid;
+  grid-template-columns: minmax(7.5em, 36%) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 14px;
+  padding: 8px 0 7px;
+  border-bottom: 1px solid var(--rule);
+}
+.sf-facts dt {
+  font: 500 10.5px/1.9 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sf-facts dd {
+  margin: 0;
+  font: 600 17px/1.35 var(--f-head);
+  letter-spacing: 0.005em;
+  white-space: pre-line;
+}
+
+.sf-list {
+  list-style: none;
+  margin: 0 0 18px;
+  padding: 0;
+  border-top: 1px solid var(--rule);
+}
+.sf-list li {
+  position: relative;
+  padding: 6px 0 6px 22px;
+  border-bottom: 1px solid var(--rule-soft);
+  font-size: 15.5px;
+  line-height: 1.45;
+}
+.sf-list li::before {
+  content: "—";
+  position: absolute;
+  left: 0;
+  color: var(--ink-3);
+}
+
+.sf-btn {
+  display: inline-flex;
+  align-items: center;
+  padding: 12px 16px;
+  border: 1.5px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper) !important;
+  font: 700 16.5px/1 var(--f-head);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    transform 0.15s;
+}
+.sf-btn:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.sf-btn:active {
+  transform: translateY(1px);
+}
+.sf-btn-quiet {
+  background: transparent;
+  color: var(--ink) !important;
+}
+.sf-btn-quiet:hover {
+  background: transparent;
+  border-color: var(--accent);
+  color: var(--accent) !important;
+}
+
+/* ── Prints and clips ──────────────────────────────────────────────────────── */
+
+.sf-print {
+  position: relative;
+  margin: 0;
+}
+.sf-print-photo {
+  position: relative;
+  display: block;
+  padding: clamp(6px, 0.75vw, 10px);
+  background: #fdfdfb;
+  transform: rotate(var(--r, 0deg));
+  box-shadow: var(--print-shadow);
+}
+.sf-print-photo picture,
+.sf-print-photo img {
+  display: block;
+  width: 100%;
+}
+.sf-print-photo img {
+  height: auto;
+  background: #2a2826;
+}
+.has-ratio .sf-print-photo img {
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+}
+/* A little gloss on the photo paper. */
+.sf-print-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(128deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 30%, rgba(255, 255, 255, 0) 74%, rgba(255, 255, 255, 0.07) 100%);
+}
+.sf-print figcaption {
+  margin-top: 14px;
+  font: italic 400 14.5px/1.45 var(--f-body);
+  color: var(--ink-2);
+}
+.sf-clip {
+  position: absolute;
+  z-index: 3;
+  top: -15px;
+  width: 24px;
+  height: auto;
+  pointer-events: none;
+}
+.clip-left .sf-clip {
+  left: 12%;
+}
+.clip-center .sf-clip {
+  left: calc(50% - 12px);
+}
+.clip-right .sf-clip {
+  right: 12%;
+}
+
+/* ── § 1 Now building ─────────────────────────────────────────────────────── */
+
+.sf-now {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  gap: 56px;
+}
+.sf-now-side {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+  padding-top: 8px;
+}
+.sf-original {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+}
+.sf-original p:not([class]) {
+  margin: 0 0 6px;
+  font-size: 15.5px;
+}
+.sf-quote {
+  margin: 30px 0;
+  padding: 2px 0 2px 20px;
+  border-left: 3px solid var(--tab);
+}
+.sf-quote p {
+  margin: 0 0 8px !important;
+  font: italic 400 19px/1.5 var(--f-body);
+}
+.sf-quote footer {
+  font: 400 12.5px/1.55 var(--f-mono);
+  color: var(--ink-3);
+}
+
+/* ── § 2 Games ───────────────────────────────────────────────────────────── */
+
+/* The honest note, written on a sticky note and stuck to the entry. */
+.sf-notebox {
+  align-self: start;
+  padding: 16px 18px 14px;
+  background: linear-gradient(170deg, #fff3a8, #f7e78a);
+  transform: rotate(1.4deg);
+  box-shadow:
+    0 1px 1px rgba(0, 0, 0, 0.12),
+    0 10px 14px -10px rgba(0, 0, 0, 0.45);
+  border-bottom-right-radius: 18px 6px;
+}
+.sf-notebox p:not([class]) {
+  font-size: 15px;
+  line-height: 1.5;
+}
+.sf-notebox p:last-child {
+  margin-bottom: 0;
+}
+.sf-notebox .sf-label-sm {
+  color: #6a5a1c;
+}
+@supports (interpolate-size: allow-keywords) {
+  .sf {
+    interpolate-size: allow-keywords;
+  }
+  .sf-gcard-honest::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    transition:
+      block-size 0.55s var(--ease-out),
+      content-visibility 0.55s allow-discrete;
+  }
+  .sf-gcard-honest[open]::details-content {
+    block-size: auto;
+  }
+}
+
+.sf-works {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.sf-works li {
+  padding: 14px 24px 6px 0;
+}
+.sf-works li + li {
+  padding-left: 24px;
+  border-left: 1px solid var(--rule);
+}
+.sf-works-status {
+  margin: 0 !important;
+  font: 600 10.5px/1.4 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.sf-works h4 {
+  margin: 4px 0 8px;
+  font: 700 24px/1.05 var(--f-head);
+}
+.sf-works p:not([class]) {
+  font-size: 15.5px;
+}
+
+/* ── § 3 Fling It ─────────────────────────────────────────────────────────── */
+
+.sf-fling-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 52px;
+  align-items: start;
+}
+.sf-tagline {
+  margin: 0 0 16px !important;
+  font: 800 clamp(28px, 2.8vw, 40px)/1 var(--f-head);
+  letter-spacing: -0.01em;
+}
+.sf-fling-top .sf-facts {
+  margin-top: 6px;
+}
+.sf-screens {
+  list-style: none;
+  margin: 40px 0 10px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(12px, 1.8vw, 26px);
+  align-items: start;
+}
+.sf-screens li:nth-child(even) {
+  margin-top: 30px;
+}
+.sf-screens .sf-print-photo {
+  padding: 6px;
+}
+.sf-screens figcaption {
+  margin-top: 12px;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* ── § 4 Photos: every game's screenshots, grouped ─────────────────────────── */
+
+.sf-shots + .sf-shots {
+  margin-top: 56px;
+}
+.sf-shots-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 24px;
+  margin-bottom: 14px;
+}
+.sf-shots-head h3 {
+  margin: 0;
+  font: 800 30px/1.05 var(--f-head);
+  letter-spacing: -0.005em;
+}
+.sf-shots-head p {
+  margin: 0 !important;
+  font: 500 16px/1.3 var(--f-head);
+  color: var(--ink-3);
+}
+.sf-thumbs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+.sf-thumbs-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.sf-thumb {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  overflow: hidden;
+  background: #17161a;
+  cursor: zoom-in;
+  box-shadow:
+    0 0 0 1px rgba(60, 42, 18, 0.12),
+    0 8px 18px -12px rgba(40, 28, 10, 0.45);
+}
+a.sf-thumb {
+  cursor: pointer;
+}
+.sf-thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  transition: filter 0.3s ease;
+}
+.sf-thumb:hover img,
+.sf-thumb:focus-visible img {
+  filter: brightness(1.08);
+}
+.sf-firstlook .sf-h3 {
+  margin-top: 56px;
+}
+.sf-firstlook-more {
+  margin: 14px 0 0 !important;
+  font: 600 18px/1.3 var(--f-head);
+}
+
+.sf-lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+  color: #ece6da;
+  font: 400 15px/1.5 var(--f-body);
+}
+.sf-lightbox::backdrop {
+  background: rgba(16, 15, 14, 0.95);
+}
+[data-motion="on"] .sf-lightbox[open]::backdrop {
+  animation: sf-fade-in 0.42s ease both;
+}
+[data-motion="on"] .sf-lightbox.is-closing::backdrop {
+  animation: sf-fade-out 0.4s ease both;
+}
+[data-motion="on"] .sf-lightbox[open] :is(.sf-lightbox-bar, .sf-lightbox-prev, .sf-lightbox-next) {
+  animation: sf-fade-in 0.3s ease 0.22s both;
+}
+[data-motion="on"] .sf-lightbox.is-closing :is(.sf-lightbox-bar, .sf-lightbox-prev, .sf-lightbox-next) {
+  animation: sf-fade-out 0.16s ease both;
+}
+@keyframes sf-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes sf-fade-out {
+  to {
+    opacity: 0;
+  }
+}
+.sf-lightbox-inner {
+  touch-action: pan-y pinch-zoom;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 16px clamp(12px, 3vw, 40px) 28px;
+}
+.sf-lightbox-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.sf-lightbox-bar p {
+  margin: 0;
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: 0.12em;
+  color: #b9b2a5;
+}
+.sf-lightbox-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 52px;
+  align-items: center;
+  gap: 14px;
+}
+/* Sized from the photo's proportions, so its box is right before the file arrives. */
+.sf-lightbox-shot {
+  justify-self: center;
+  width: min(100%, calc((100dvh - 130px) * var(--ar, 16 / 9)));
+  margin: 0;
+}
+.sf-lightbox-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: var(--ar, 16 / 9);
+  border-radius: 3px;
+  background: #1c1b19 center / cover no-repeat;
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.85);
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.sf-lightbox-btn {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(236, 230, 218, 0.3);
+  border-radius: 22px;
+  background: transparent;
+  color: #ece6da;
+  font: 500 12px/1 var(--f-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+.sf-lightbox-prev,
+.sf-lightbox-next {
+  font-size: 18px;
+  padding: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+}
+.sf-lightbox-btn:hover {
+  background: rgba(236, 230, 218, 0.1);
+  border-color: rgba(236, 230, 218, 0.6);
+}
+
+/* ── § 5 Archive: small projects, each picture opens the clip ────────────── */
+
+.sf-clips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 44px 40px;
+}
+.sf-clip-art {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #17161a;
+  box-shadow:
+    0 0 0 1px rgba(60, 42, 18, 0.12),
+    0 10px 22px -14px rgba(40, 28, 10, 0.5);
+}
+.sf-clip-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sf-clip-blank {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background: #2a2a30;
+  color: #d9d4ca;
+  font: 600 20px/1 var(--f-head);
+  letter-spacing: 0.02em;
+}
+.sf-clips h3 {
+  margin: 18px 0 6px;
+  font: 800 27px/1.05 var(--f-head);
+}
+.sf-clips li > p:not([class]) {
+  font-size: 17.5px;
+  line-height: 1.45;
+}
+.sf-withdrawn {
+  padding-left: 12px;
+  border-left: 3px solid var(--accent);
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* ── § 6 Jams: the record ─────────────────────────────────────────────────── */
+
+.sf-record {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sf-record li:first-child {
+  padding-top: 6px;
+}
+.sf-record li {
+  display: grid;
+  grid-template-columns: 54px 180px minmax(0, 1fr) auto;
+  gap: 0 30px;
+  align-items: start;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sf-record-year {
+  margin: 6px 0 0 !important;
+  font: 500 13px/1 var(--f-mono);
+}
+.sf-record-print .sf-print-photo {
+  padding: 5px;
+}
+.sf-record-text h3 {
+  margin: 0 0 4px;
+  font: 700 28px/1.05 var(--f-head);
+}
+.sf-record-text p:not([class]) {
+  font-size: 16px;
+}
+.sf-record-result {
+  margin: 2px 0 0 !important;
+  text-align: right;
+  white-space: nowrap;
+  font: 800 24px/1.1 var(--f-head);
+}
+.is-best .sf-record-result {
+  font-size: 32px;
+}
+
+/* ── § 7 Tools ────────────────────────────────────────────────────────────── */
+
+.sf-tool {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+  padding: 34px 0 38px;
+  border-top: 1px solid var(--rule);
+}
+.sf-tool:first-child {
+  border-top: 0;
+  padding-top: 14px;
+}
+.sf-tool h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 6px 0 8px;
+  font: 800 34px/1 var(--f-head);
+  letter-spacing: -0.01em;
+}
+/* Each extension's own logo, cut to an app-icon tile. */
+.sf-tool-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.18),
+    0 1px 2px rgba(0, 0, 0, 0.18),
+    0 4px 10px -4px rgba(0, 0, 0, 0.3);
+}
+.sf-tool-tagline {
+  font: italic 400 19px/1.35 var(--f-body);
+  color: var(--ink-2);
+}
+.sf-tool-text > p:not(.sf-label-sm):not(.sf-tool-tagline) {
+  font-size: 16.5px;
+}
+.sf-tool-shots {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  max-width: 460px;
+  justify-self: center;
+}
+.sf-tool-shots .sf-print:nth-child(2) {
+  margin-top: 38px;
+}
+.sf-tool-shots .sf-print-photo {
+  padding: 6px;
+}
+.sf-tool-shots figcaption {
+  font-size: 13.5px;
+  text-align: center;
+}
+
+/* ── § 8 About ────────────────────────────────────────────────────────────── */
+
+.sf-about {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr);
+  gap: 56px;
+  align-items: start;
+}
+.sf-greeting {
+  margin: 0 0 18px !important;
+  font: 800 clamp(36px, 3.8vw, 54px)/0.95 var(--f-head);
+  letter-spacing: -0.014em;
+}
+.sf-record-card {
+  padding: 4px 22px 20px;
+  border: 1.5px solid var(--ink);
+}
+.sf-record-card .sf-facts {
+  margin: 0 0 18px;
+  border-top: 0;
+}
+.sf-record-card .sf-facts > div {
+  grid-template-columns: 6.8em minmax(0, 1fr);
+}
+.sf-stats {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 18px;
+}
+.sf-stats b {
+  display: block;
+  font: 800 48px/0.9 var(--f-head);
+}
+.sf-stats span {
+  display: block;
+  margin-top: 5px;
+  font: 500 10.5px/1.35 var(--f-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sf-skills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px 40px;
+}
+.sf-skills h4 {
+  margin: 0 0 6px;
+  font: 600 10.5px/1 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sf-skills ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sf-skills li {
+  padding: 7px 0;
+  border-bottom: 1px solid var(--rule-soft);
+  font: 600 17.5px/1.2 var(--f-head);
+}
+.sf-skills em {
+  display: block;
+  margin-top: 1px;
+  font: italic 400 14px/1.3 var(--f-body);
+  color: var(--ink-3);
+}
+.sf-goals {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sf-goals li {
+  display: grid;
+  grid-template-columns: 34px 74px minmax(0, 1fr);
+  gap: 14px;
+  align-items: baseline;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sf-goal-no {
+  font: 500 12px/1 var(--f-mono);
+  color: var(--ink-3);
+}
+.sf-goal-zh {
+  font-size: 30px;
+  line-height: 1;
+  white-space: nowrap;
+  color: #a4302a;
+}
+.sf-goals h4 {
+  margin: 0 0 3px;
+  font: 700 22px/1.1 var(--f-head);
+}
+.sf-goals p {
+  margin: 0 !important;
+  font-size: 16px;
+  color: var(--ink-2);
+}
+
+/* ── § 9 Notes: letters on letterhead ─────────────────────────────────────── */
+
+.sf-letter {
+  max-width: 40em;
+}
+.sf-letterhead {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: end;
+  margin-bottom: 30px;
+}
+.sf-letterhead-mark {
+  width: 22px;
+  height: 48px;
+}
+.sf-letterhead-name {
+  margin: 0 !important;
+  font: 800 24px/1 var(--f-head);
+}
+.sf-letterhead-name span {
+  display: block;
+  margin-top: 5px;
+  font: 400 11px/1.3 var(--f-mono);
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.sf-letter-date {
+  margin: 0 !important;
+  font: 500 12px/1.3 var(--f-mono);
+  color: var(--ink-2);
+}
+.sf-letter h3 {
+  margin: 0 0 20px;
+  font: 800 38px/1.02 var(--f-head);
+  letter-spacing: -0.01em;
+}
+.sf-letter p:not([class]) {
+  font-size: 18.5px;
+  line-height: 1.72;
+}
+.sf-letter-sign {
+  margin-top: 30px !important;
+  font: italic 600 24px/1 var(--f-head);
+}
+.sf-letter-sign span::before {
+  content: "— ";
+}
+
+/* ── § 10 For Mom: rice paper ─────────────────────────────────────────────── */
+
+.sf-sheet.sf-paper-rice {
+  background-color: #f4efe2;
+  background-image: linear-gradient(172deg, rgba(255, 255, 255, 0.45), rgba(255, 255, 255, 0) 30%), var(--tex-rice);
+  background-size:
+    100% 100%,
+    768px 768px;
+}
+.sf-flakes {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+}
+.sf-mom {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    "art poem"
+    "text poem";
+  gap: 8px 56px;
+}
+.sf-mom-art {
+  grid-area: art;
+  position: relative;
+  height: 340px;
+}
+.sf-moon {
+  position: absolute;
+  left: 40%;
+  top: 0;
+  width: 200px;
+}
+.sf-plum {
+  position: absolute;
+  left: 14%;
+  top: 46px;
+  width: min(500px, 84%);
+}
+.sf-papercut {
+  position: absolute;
+  top: -58px;
+  width: 74px;
+  filter: drop-shadow(1px 2px 1.2px rgba(70, 14, 6, 0.32));
+  transform-origin: 50% 0;
+}
+.sf-lantern-a {
+  left: 1%;
+}
+.sf-lantern-b {
+  left: 17%;
+  top: -34px;
+  width: 60px;
+}
+[data-motion="on"] .sf-papercut {
+  animation: sf-sway 7s ease-in-out infinite;
+}
+[data-motion="on"] .sf-lantern-b {
+  animation-duration: 8.5s;
+  animation-delay: -3s;
+}
+@keyframes sf-sway {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+.sf-mom-poem {
+  grid-area: poem;
+  display: grid;
+  grid-template-columns: auto auto;
+  grid-template-areas:
+    "poet verse"
+    "seal verse";
+  grid-template-rows: auto 1fr;
+  column-gap: 16px;
+  align-items: start;
+  padding-top: 4px;
+}
+.sf-mom-verse {
+  grid-area: verse;
+  margin: 0 !important;
+  writing-mode: vertical-rl;
+  font-size: 56px;
+  line-height: 1.25;
+  letter-spacing: 0.1em;
+  color: #1e1915;
+}
+.sf-mom-verse > span {
+  display: block;
+}
+.sf-mom-poet {
+  grid-area: poet;
+  margin: 210px 0 0 !important;
+  writing-mode: vertical-rl;
+  font-size: 22px;
+  line-height: 1;
+  letter-spacing: 0.15em;
+  color: #3b2c23;
+}
+.sf-seal {
+  grid-area: seal;
+  width: 44px;
+  margin-top: 12px;
+}
+.sf-mom-text {
+  grid-area: text;
+  max-width: 34em;
+}
+.sf-mom-quote {
+  margin: 0 0 22px;
+  padding-left: 18px;
+  border-left: 3px solid #c9a24b;
+}
+.sf-mom-quote p {
+  margin: 0 0 6px !important;
+  font: italic 400 21px/1.45 var(--f-body);
+}
+.sf-mom-quote footer {
+  font: 500 11px/1.5 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sf-mom-sign {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-top: 26px !important;
+}
+.sf-mom-sign .sf-brush {
+  font-size: 36px;
+  line-height: 1.1;
+  color: #a4302a;
+}
+.sf-mom-sign span:last-child {
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* ── § 11 Contact ─────────────────────────────────────────────────────────── */
+
+.sf-contact {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+.sf-contact-card {
+  display: none;
+}
+.sf-mail {
+  margin: 26px 0 20px !important;
+  font: 800 clamp(30px, 4vw, 58px)/1 var(--f-head);
+  letter-spacing: -0.012em;
+  overflow-wrap: anywhere;
+}
+.sf-mail a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+  text-decoration-color: rgba(29, 27, 25, 0.22);
+  transition:
+    color 0.2s,
+    text-decoration-color 0.2s;
+}
+.sf-mail a:hover {
+  color: var(--accent);
+  text-decoration-color: currentColor;
+}
+.sf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.sf-elsewhere {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sf-elsewhere li {
+  display: grid;
+  grid-template-columns: 7.5em minmax(0, 1fr) auto;
+  gap: 16px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sf-elsewhere-site {
+  font: 500 10.5px/1 var(--f-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sf-elsewhere .sf-link {
+  font: 700 21px/1.2 var(--f-head);
+}
+.sf-elsewhere-what {
+  font: italic 400 15px/1.3 var(--f-body);
+  color: var(--ink-3);
+}
+
+/* ── The end of the file ──────────────────────────────────────────────────── */
+
+.sf-end {
+  position: relative;
+  padding: 56px var(--gutter) 72px;
+  text-align: center;
+  border-top: 1px solid rgba(80, 60, 30, 0.18);
+  box-shadow: 0 -16px 30px -22px rgba(60, 42, 18, 0.5);
+  background-color: var(--paper-2);
+  background-image: var(--tex-paper);
+  background-size: 768px 768px;
+  font: 400 12px/1.8 var(--f-mono);
+  letter-spacing: 0.05em;
+  color: var(--ink-3);
+}
+.sf-end p {
+  margin: 0;
+}
+.sf-end-zh {
+  margin-bottom: 8px !important;
+  font-size: 34px;
+  line-height: 1.3;
+  letter-spacing: 0.1em;
+  color: #a4302a;
+}
+
+/* ── Fixes for the full-page layout ───────────────────────────────────────── */
+
+.sf-paper-rice > .sf-inner {
+  position: relative;
+  z-index: 1;
+}
+.sf-contact {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.sf-contact-card {
+  display: block;
+  margin-top: 34px;
+}
+
+/* ── Tools: the recreated popups print smaller than the real screenshots ─── */
+
+
+/* ── Jams: a result that isn't a placing reads quieter ───────────────────── */
+
+.sf-record-result.is-quiet {
+  font: italic 400 17px/1.35 var(--f-body);
+  color: var(--ink-3);
+}
+
+/* ── One typeface: sizes and weights tuned for Sofia Sans Condensed ────────── */
+
+/* Small labels: tracked capitals in the same face. */
+.sf-contents-head,
+.sf-label-sm,
+.sf-facts dt,
+.sf-works-status,
+.sf-withdrawn b,
+.sf-stats span,
+.sf-skills h4,
+.sf-mom-quote footer,
+.sf-elsewhere-site,
+.sf-eyebrow,
+.sf-gcard-meta {
+  font-family: var(--f-head);
+  font-size: 13px;
+  font-weight: 700;
+  font-style: normal;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.sf-contents-head,
+.sf-skills h4 {
+  font-size: 13.5px;
+}
+
+/* Numbers: the same face, figures of equal width. */
+.sf-tab-no,
+.sf-divtab span,
+.sf-folio,
+.sf-contents-no,
+.sf-contents-page,
+.sf-record-year,
+.sf-goal-no,
+.sf-lightbox-bar p,
+.sf-letter-date {
+  font-family: var(--f-head);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.sf-folio,
+.sf-contents-page {
+  font-size: 13.5px;
+}
+.sf-record-year {
+  font-size: 16px;
+}
+.sf-goal-no {
+  font-size: 14px;
+}
+.sf-tags {
+  font: 500 15px/1.5 var(--f-head);
+  letter-spacing: 0.02em;
+  color: var(--ink-3);
+}
+.sf-quote footer,
+.sf-letterhead-name span,
+.sf-card-role,
+.sf-card-web {
+  font-family: var(--f-head);
+  letter-spacing: 0.02em;
+}
+.sf-quote footer {
+  font-size: 15px;
+}
+.sf-card-role,
+.sf-card-web {
+  font-size: 13px;
+}
+.sf-card-mail {
+  font: 700 14px/1.3 var(--f-head);
+}
+.sf-card-copy,
+.sf-lightbox-btn {
+  font-family: var(--f-head);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* Reading sizes: a condensed face wants a little more size than a serif. */
+.sf-intro {
+  font-size: 20px;
+}
+.sf-lead {
+  font-size: clamp(21px, 1.8vw, 25px);
+  line-height: 1.4;
+}
+.sf-dek {
+  font-size: clamp(20px, 1.8vw, 25px);
+}
+.sf-print figcaption,
+.sf-quote p {
+  font-size: 23px;
+}
+.sf-tool-tagline {
+  font-size: 22px;
+}
+.sf-contents-dek {
+  font-size: 16.5px;
+}
+.sf-skills em {
+  font-size: 15.5px;
+}
+.sf-elsewhere-what {
+  font-size: 16.5px;
+}
+.sf-mom-quote p {
+  font-size: 24px;
+}
+.sf-original p:not([class]),
+.sf-works p:not([class]),
+.sf-list li,
+.sf-goals p,
+.sf-notebox p:not([class]) {
+  font-size: 17.5px;
+  line-height: 1.45;
+}
+.sf-record-text p:not([class]),
+.sf-tool-text > p:not(.sf-label-sm):not(.sf-tool-tagline) {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.sf-letter p:not([class]) {
+  font-size: 20.5px;
+  line-height: 1.6;
+}
+
+/* Buttons: rounded, set in the same face. */
+.sf-btn {
+  padding: 14px 24px 13px;
+  border-radius: 999px;
+  font: 700 17px/1 var(--f-head);
+  letter-spacing: 0.03em;
+}
+.sf-btn-small {
+  padding: 11px 18px 10px;
+  font-size: 15.5px;
+}
+.sf-btn .sf-ext {
+  margin-left: 0.35em;
+}
+
+/* Prints sit a little straighter. */
+.sf-print-photo {
+  transform: rotate(calc(var(--r, 0deg) * 0.55));
+}
+
+/* ── The first page: the pop-up intro and the studio in a few lines ──────── */
+
+.sf-cover {
+  padding-top: clamp(16px, 3vh, 36px);
+  /* The pop-up's sheet may reach past the screen edge on small phones; never scroll sideways for it. */
+  overflow-x: clip;
+}
+.sf-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(16px, 3vw, 56px);
+  min-height: calc(100svh - var(--strip-h) - clamp(16px, 3vh, 36px) - 24px);
+}
+.sf-eyebrow {
+  margin: 0 0 16px !important;
+  color: var(--accent);
+}
+.sf-hero-title {
+  margin: 0 0 26px;
+  font: 800 clamp(50px, 5.6vw, 92px)/0.97 var(--f-head);
+  letter-spacing: -0.02em;
+}
+.sf-hero-intro {
+  max-width: 29em;
+  margin: 0 0 16px !important;
+  font-size: clamp(21px, 1.7vw, 25px);
+  line-height: 1.42;
+}
+.sf-hero-more {
+  max-width: 33em;
+  margin: 0 !important;
+  font-size: 19px;
+  color: var(--ink-2);
+}
+.sf-hero-intro b,
+.sf-hero-more b {
+  font-weight: 800;
+  color: var(--ink);
+}
+.sf-hero .sf-actions {
+  margin-top: 30px !important;
+}
+.sf-hero-itch {
+  margin-left: 8px;
+  font: 700 17px/1 var(--f-head);
+}
+
+@property --pop-rise {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --tx {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --ty {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+@property --pop-fold {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+.sf-popup {
+  position: relative;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 640px;
+  aspect-ratio: 16 / 15;
+  justify-self: center;
+  perspective: 1600px;
+  perspective-origin: 50% 18%;
+}
+.sf-pop-world {
+  --s: 1;
+  position: absolute;
+  left: 50%;
+  top: 64%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  scale: var(--s) var(--s) var(--s);
+  transform: rotateX(calc(58deg + var(--ty) * 6deg)) rotateZ(calc(-14deg + var(--tx) * 10deg));
+  transition:
+    --tx 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    --ty 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    --pop-fold 1.25s cubic-bezier(0.3, 1.32, 0.45, 1);
+}
+@container (max-width: 560px) {
+  .sf-pop-world {
+    --s: 0.86;
+  }
+}
+@container (max-width: 470px) {
+  .sf-pop-world {
+    --s: 0.72;
+  }
+}
+@container (max-width: 380px) {
+  .sf-pop-world {
+    --s: 0.6;
+  }
+}
+@container (max-width: 330px) {
+  .sf-pop-world {
+    --s: 0.54;
+  }
+}
+[data-motion="on"] .sf-pop-world {
+  animation: sf-pop-rise 1.45s cubic-bezier(0.3, 1.32, 0.45, 1) 0.35s both;
+}
+/* The slow turn is a plain transform on its own wrapper, so the graphics card runs it
+   without the page doing any work each frame. */
+.sf-pop-spin {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+[data-motion="on"] .sf-pop-spin {
+  animation: sf-pop-turn 16s ease-in-out 1.9s infinite;
+}
+/* Out of sight, the figure lies down in its sheet (at once) and the slow turn
+   rests; when it's back in view it stands up again, the way it did at first. */
+.sf-popup.is-folded .sf-pop-spin {
+  animation-play-state: paused;
+}
+.sf-popup.is-folded .sf-pop-world {
+  --pop-fold: 1;
+  transition:
+    --tx 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    --ty 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    --pop-fold 0s;
+}
+@keyframes sf-pop-rise {
+  from {
+    --pop-rise: 0;
+  }
+  to {
+    --pop-rise: 1;
+  }
+}
+@keyframes sf-pop-turn {
+  0%,
+  100% {
+    transform: rotateZ(0deg);
+  }
+  25% {
+    transform: rotateZ(-8deg);
+  }
+  75% {
+    transform: rotateZ(8deg);
+  }
+}
+.sf-pop-sheet {
+  position: absolute;
+  left: -270px;
+  top: -210px;
+  width: 540px;
+  height: 400px;
+  background-color: #fcfaf5;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0) 50%, rgba(60, 40, 10, 0.06)), var(--tex-page);
+  background-size:
+    100% 100%,
+    768px 768px;
+  box-shadow:
+    0 0 0 1px rgba(80, 60, 30, 0.12),
+    0 40px 80px rgba(40, 28, 10, 0.28);
+}
+.sf-pop-hole {
+  position: absolute;
+  left: -75px;
+  top: -303px;
+  width: 150px;
+  height: 323px;
+  fill: #e8e1d3;
+  transform: translateZ(0.1px);
+  filter: drop-shadow(1px 1.5px 0 rgba(60, 40, 10, 0.22));
+}
+.sf-pop-shadow {
+  position: absolute;
+  left: -75px;
+  top: 20px;
+  width: 150px;
+  height: 323px;
+  transform-origin: 50% 0;
+  transform: translateZ(0.3px) scaleY(calc(-1 * var(--pop-rise) * (1 - var(--pop-fold)))) skewX(30deg);
+  filter: blur(6px);
+  opacity: calc(0.3 * var(--pop-rise) * (1 - var(--pop-fold)));
+}
+.sf-pop-shadow svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: #2b1d0e;
+}
+.sf-pop-name {
+  position: absolute;
+  left: -270px;
+  top: 62px;
+  width: 540px;
+  margin: 0 !important;
+  text-align: center;
+  font: 800 74px/0.86 var(--f-head);
+  letter-spacing: -0.01em;
+  color: #1a1715;
+  transform: translateZ(0.2px);
+}
+.sf-pop-name small {
+  display: block;
+  margin-top: 12px;
+  font: 700 15px/1 var(--f-head);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #8a8278;
+}
+.sf-pop-hinge {
+  position: absolute;
+  left: -34px;
+  top: 17px;
+  width: 68px;
+  height: 7px;
+  border-radius: 1.5px;
+  background: #c9503f;
+  transform: translateZ(0.4px);
+}
+.sf-pop-figure {
+  position: absolute;
+  left: -75px;
+  top: -303px;
+  width: 150px;
+  height: 323px;
+  transform-origin: 50% 100%;
+  transform-style: preserve-3d;
+  transform: rotateX(calc(-90deg * var(--pop-rise) * (1 - var(--pop-fold))));
+}
+.sf-pop-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #3b332c;
+  transform: translateZ(calc(var(--z) * -0.8px));
+}
+.sf-pop-layer:first-child {
+  fill: #151210;
+}
+
+/* ── The opening: the first page slides over the cover ────────────────────── */
+
+/* The cover stops once its bottom edge reaches the bottom of the window (or
+   just under the strip, if it's shorter than the window), and the first page
+   slides up over it. The controller measures --cover-h; until it has, the
+   cover scrolls like any other page. */
+[data-motion="on"] .sf-cover {
+  position: sticky;
+  top: min(var(--strip-h), calc(100svh - var(--cover-h, 9999px)));
+}
+/* The page coming over it puts the cover in its shade. */
+.sf-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #24190d;
+  opacity: calc(var(--shade, 0) * 0.14);
+  pointer-events: none;
+  will-change: opacity;
+}
+
+/* ── Games: one card per released game ───────────────────────────────────── */
+
+.sf-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 34px 28px;
+}
+.sf-gcard {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #fdfcf8;
+  box-shadow:
+    0 0 0 1px rgba(80, 60, 30, 0.12),
+    0 1px 2px rgba(50, 35, 15, 0.08),
+    0 14px 30px -18px rgba(40, 28, 10, 0.4);
+  transition: box-shadow 0.3s ease;
+}
+.sf-gcard:hover {
+  box-shadow:
+    0 0 0 1px rgba(80, 60, 30, 0.14),
+    0 2px 4px rgba(50, 35, 15, 0.1),
+    0 26px 44px -20px rgba(40, 28, 10, 0.5);
+}
+.sf-gcard-art {
+  display: block;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #0f0f12;
+}
+.sf-gcard-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* Small cover art (smaller than the frame) shows whole, on the dark frame,
+   the same size before and after it loads. */
+.sf-gcard-art.is-small {
+  position: relative;
+}
+.sf-gcard-art.is-small img {
+  position: absolute;
+  inset: 0;
+  object-fit: contain;
+}
+.sf-gcard-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 20px 22px 22px;
+}
+.sf-gcard-meta {
+  margin: 0 0 8px !important;
+  color: var(--ink-3);
+}
+.sf-gcard h3 {
+  margin: 0 0 6px;
+  font: 800 30px/1 var(--f-head);
+  letter-spacing: -0.005em;
+}
+.sf-gcard-note {
+  margin: 0 0 12px !important;
+  font: 700 16.5px/1.35 var(--f-head);
+  color: var(--accent);
+}
+.sf-gcard-text {
+  margin: 0 0 16px !important;
+  font-size: 17px;
+  line-height: 1.48;
+  color: var(--ink-2);
+}
+.sf-gcard-honest {
+  margin: 0 0 18px;
+  padding: 2px 0 2px 12px;
+  border-left: 3px solid var(--accent);
+}
+.sf-gcard-honest summary {
+  list-style: none;
+  cursor: pointer;
+  font: 700 16px/1.3 var(--f-head);
+}
+.sf-gcard-honest summary::-webkit-details-marker {
+  display: none;
+}
+.sf-gcard-honest summary::after {
+  content: " +";
+  color: var(--accent);
+}
+.sf-gcard-honest[open] summary::after {
+  content: " \2013";
+}
+.sf-gcard-honest p {
+  margin: 8px 0 0 !important;
+  font-size: 16.5px;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.sf-gcard-foot {
+  margin: auto 0 0 !important;
+  padding-top: 4px;
+}
+
+/* ── Jams: a placing gets a trophy ───────────────────────────────────────── */
+
+.sf-trophy {
+  display: inline-block;
+  width: 0.9em;
+  height: 0.9em;
+  margin-right: 0.25em;
+  vertical-align: -0.08em;
+  color: #c4952c;
+}
+
+@media (max-width: 1000px) {
+  .sf-hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 8px;
+  }
+  .sf-hero .sf-popup {
+    max-width: 560px;
+  }
+  .sf-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 759px) {
+  .sf-hero-title {
+    font-size: clamp(44px, 12.5vw, 60px);
+  }
+  .sf-cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+  }
+  .sf-gcard h3 {
+    font-size: 27px;
+  }
+}
+
+/* ── Calmer weights: bold is for headings only ───────────────────────────── */
+
+.sf-facts dd {
+  font-weight: 500;
+}
+.sf-gcard-note {
+  font-weight: 500;
+}
+.sf-contents-title {
+  font-weight: 600;
+}
+.sf-record-result {
+  font-weight: 700;
+}
+.is-best .sf-record-result {
+  font-size: 28px;
+}
+.sf-elsewhere .sf-link,
+.sf-hero-itch {
+  font-weight: 600;
+}
+.sf-withdrawn b,
+.sf-label-sm,
+.sf-facts dt,
+.sf-works-status,
+.sf-stats span,
+.sf-skills h4,
+.sf-elsewhere-site,
+.sf-eyebrow,
+.sf-gcard-meta,
+.sf-contents-head,
+.sf-mom-quote footer {
+  font-weight: 600;
+}
+
+/* ── Fling It: three screens on its card, and how it started ─────────────── */
+
+.sf-gcard-art.is-phones {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 18px 0;
+  background: linear-gradient(160deg, #1b2440, #0d1020 70%);
+}
+.sf-gcard-art.is-phones img {
+  height: auto;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 8px 8px 0 0;
+  box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.6);
+}
+.sf-story {
+  max-width: 40em;
+}
+.sf-story p:not([class]) {
+  font-size: clamp(20px, 1.6vw, 23px);
+  line-height: 1.5;
+}
+.sf-story p:not([class]) + p:not([class]) {
+  color: var(--ink-2);
+}
+
+/* ── Tools: wide store screenshots stack, a little offset like prints laid down ── */
+
+.sf-tool-shots.is-wide {
+  width: 100%;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  max-width: 560px;
+}
+.sf-tool-shots.is-wide .sf-print:nth-child(2) {
+  margin-top: 0;
+  margin-left: 9%;
+}
+.sf-tool-shots.is-wide .sf-print-photo {
+  padding: 6px;
+}
+
+/* ── Narrower screens ─────────────────────────────────────────────────────── */
+
+@media (max-width: 1260px) {
+  .sf-strip-home span {
+    display: none;
+  }
+  .sf-tab {
+    padding: 10px 11px 11px;
+  }
+  .sf-tab-label {
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sf-now,
+  .sf-fling-top,
+  .sf-about,
+  .sf-tool {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 34px;
+  }
+  .sf-now-side {
+    max-width: 620px;
+  }
+  .sf-tool-shots,
+    .sf-skills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sf-thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .sf-contents ol {
+    grid-auto-flow: row;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .sf-record li {
+    grid-template-columns: 48px 150px minmax(0, 1fr);
+  }
+  .sf-record-result {
+    grid-column: 3;
+    text-align: left;
+    margin-top: 6px !important;
+  }
+}
+
+@media (max-width: 759px) {
+  .sf {
+    --strip-h: 52px;
+    --sheet-pt: 76px;
+    font-size: 16.5px;
+  }
+  .sf-strip {
+    gap: 10px;
+    padding: 0 0 0 14px;
+  }
+  .sf-strip-home svg {
+    height: 28px;
+  }
+  .sf-strip ol {
+    padding-right: 6px;
+  }
+  .sf-theme {
+    margin: 0 4px 0 -8px;
+  }
+  .sf-tab {
+    padding: 9px 11px 10px;
+  }
+  .sf-divtab {
+    left: calc(var(--slot, 0) * (100% - 120px) / 10);
+    height: 30px;
+    padding: 9px 12px 0;
+    top: calc(-1 * var(--sheet-pt) - 29px);
+    font-size: 13.5px;
+  }
+  .sf-titleblock {
+    margin-bottom: 32px;
+  }
+  .sf-titleblock h2 {
+    font-size: clamp(44px, 12.5vw, 60px);
+  }
+  .sf-folio {
+    margin-top: 44px;
+  }
+  .sf-contents-dek {
+    display: none;
+  }
+  .sf-h3 {
+    font-size: 28px;
+    margin-top: 42px;
+  }
+  .sf-original {
+    grid-template-columns: 120px minmax(0, 1fr);
+  }
+  .sf-works {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sf-works li,
+  .sf-works li + li {
+    padding: 14px 0 6px;
+    border-left: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .sf-screens {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    margin: 30px calc(-1 * var(--gutter)) 6px;
+    padding: 14px var(--gutter) 18px;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+  .sf-screens li {
+    flex: 0 0 46%;
+    scroll-snap-align: center;
+  }
+  .sf-screens li:nth-child(even) {
+    margin-top: 16px;
+  }
+  .sf-clips {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+  .sf-thumbs,
+  .sf-thumbs-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .sf-shots-head h3 {
+    font-size: 26px;
+  }
+  .sf-record li {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 14px 12px;
+  }
+  .sf-record-year {
+    grid-row: 1;
+  }
+  .sf-record-result {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0 !important;
+    font-size: 20px;
+  }
+  .is-best .sf-record-result {
+    font-size: 24px;
+  }
+  .sf-record-print,
+  .sf-record-text {
+    grid-column: 1 / -1;
+  }
+  .sf-record-print {
+    max-width: 260px;
+  }
+  .sf-skills {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .sf-goals li {
+    grid-template-columns: 26px 58px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .sf-goal-zh {
+    font-size: 24px;
+  }
+  .sf-letterhead {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .sf-letter-date {
+    grid-column: 1 / -1;
+  }
+  .sf-letter h3 {
+    font-size: 30px;
+  }
+  .sf-letter p:not([class]) {
+    font-size: 17px;
+  }
+  .sf-mom {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "art"
+      "poem"
+      "text";
+    gap: 20px;
+  }
+  .sf-mom-art {
+    height: 250px;
+  }
+  .sf-moon {
+    width: 150px;
+    left: auto;
+    right: 4%;
+  }
+  .sf-plum {
+    left: 8%;
+    top: 60px;
+    width: 92%;
+  }
+  .sf-papercut {
+    width: 58px;
+    top: -10px;
+  }
+  .sf-lantern-b {
+    width: 48px;
+    left: 20%;
+    top: 4px;
+  }
+  .sf-mom-poem {
+    justify-content: center;
+  }
+  .sf-mom-verse {
+    font-size: 44px;
+  }
+  .sf-mom-poet {
+    margin-top: 160px !important;
+  }
+  .sf-contact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sf-contact-card {
+    margin-top: 0;
+  }
+  .sf-elsewhere li {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .sf-elsewhere-what {
+    display: none;
+  }
+  .sf-lightbox-stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sf-lightbox-prev,
+  .sf-lightbox-next {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sf *,
+  .sf *::before,
+  .sf *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Touch screens: bigger targets for fingers, same look ─────────────────────
+   Text links and small controls get a taller hit area (padding taken back by
+   a negative margin, so nothing moves), and the smallest labels a size up. */
+@media (pointer: coarse) {
+  .sf-link,
+  .sf-gcard-honest summary,
+  .sf-card-mail a {
+    padding-block: 9px;
+    margin-block: -9px;
+  }
+  .sf-strip-home {
+    padding: 8px 12px;
+    margin: -8px -12px;
+  }
+  .sf-card-copy {
+    position: relative;
+    font-size: 10.5px;
+  }
+  .sf-card-copy::after {
+    content: "";
+    position: absolute;
+    inset: -12px -8px;
+  }
+  .sf-letterhead-name span {
+    font-size: 12.5px;
+  }
+}
+
+/* ── Dark paper: the same file on black album paper ─────────────────────────
+   Light ink on dark sheets. The divider tabs keep their colours, prints keep
+   their white borders, and the things that are light objects in their own
+   right (the pop-up card, the business card) stay light, a little dimmer.
+   The For Mom page turns to night: indigo rice paper under a glowing moon. */
+
+html[data-theme="dark"] {
+  background: #161513;
+  color-scheme: dark;
+}
+[data-theme="dark"] .sf {
+  --paper: #1f1d1a;
+  --paper-2: #1a1917;
+  --ink: #ece6da;
+  --ink-2: #c4bcae;
+  --ink-3: #9a9286;
+  --rule: #3b3732;
+  --rule-soft: #2f2c28;
+  --accent: #e3735f;
+  --tex-paper: var(--tex-page-dark);
+  --print-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.45), 0 1px 1.5px rgba(0, 0, 0, 0.5), 0 4px 8px -2px rgba(0, 0, 0, 0.55), 0 16px 26px -14px rgba(0, 0, 0, 0.85);
+  --print-shadow-up: 0 0 0 0.5px rgba(0, 0, 0, 0.45), 0 2px 3px rgba(0, 0, 0, 0.5), 0 12px 20px -4px rgba(0, 0, 0, 0.6), 0 34px 48px -18px rgba(0, 0, 0, 0.9);
+  background-color: #161513;
+}
+[data-theme="dark"] .sf ::selection {
+  background: rgba(255, 214, 64, 0.32);
+}
+[data-theme="dark"] .sf-strip {
+  background-color: #1c1b19;
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0)), var(--tex-paper);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+  box-shadow:
+    0 1px 0 rgba(0, 0, 0, 0.5),
+    0 12px 20px -14px rgba(0, 0, 0, 0.85);
+}
+[data-theme="dark"] .sf-tab {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 -1px 3px rgba(0, 0, 0, 0.45);
+  filter: saturate(0.72) brightness(0.8);
+}
+[data-theme="dark"] .sf-tab:hover,
+[data-theme="dark"] .sf-tab[aria-current] {
+  filter: brightness(0.94);
+}
+[data-theme="dark"] .sf-theme:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+[data-theme="dark"] .sf-sheet {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0) 180px), var(--tex-paper);
+  border-top-color: rgba(255, 255, 255, 0.07);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 -16px 30px -16px rgba(0, 0, 0, 0.8);
+}
+[data-theme="dark"] .sf-divtab {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 -6px 12px -8px rgba(0, 0, 0, 0.75);
+  filter: brightness(0.9);
+}
+[data-theme="dark"] .sf-end {
+  border-top-color: rgba(255, 255, 255, 0.07);
+  box-shadow: 0 -16px 30px -16px rgba(0, 0, 0, 0.8);
+}
+[data-theme="dark"] .sf-link {
+  text-decoration-color: rgba(236, 230, 218, 0.35);
+}
+[data-theme="dark"] .sf-mail a {
+  text-decoration-color: rgba(236, 230, 218, 0.25);
+}
+[data-theme="dark"] :is(.sf-dek.sf-brush, .sf-goal-zh, .sf-end-zh, .sf-mom-sign .sf-brush) {
+  color: #e8705c;
+}
+[data-theme="dark"] .sf-cover::after {
+  background: #000;
+}
+
+/* Prints, thumbnails and cards on the dark page. */
+[data-theme="dark"] .sf-print-photo {
+  background: #e7e2d7;
+}
+[data-theme="dark"] :is(.sf-thumb, .sf-clip-art) {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 10px 20px -10px rgba(0, 0, 0, 0.85);
+}
+[data-theme="dark"] .sf-gcard {
+  background: #262421;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    0 14px 30px -16px rgba(0, 0, 0, 0.85);
+}
+[data-theme="dark"] .sf-gcard:hover {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.1),
+    0 2px 4px rgba(0, 0, 0, 0.45),
+    0 26px 44px -20px rgba(0, 0, 0, 0.9);
+}
+
+/* The pop-up in the dark: a card of the same dark stock, a shade lighter than
+   the page, and the figure cut from cream board, so it pops out of the dark
+   the way the black figure pops out of the white card. */
+[data-theme="dark"] .sf-pop-sheet {
+  background-color: #2b2926;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.2)), var(--tex-page-dark);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 40px 80px rgba(0, 0, 0, 0.6);
+}
+[data-theme="dark"] .sf-pop-hole {
+  fill: #131211;
+  filter: drop-shadow(1px 1.5px 0 rgba(255, 255, 255, 0.09));
+}
+[data-theme="dark"] .sf-pop-shadow {
+  opacity: calc(0.6 * var(--pop-rise) * (1 - var(--pop-fold)));
+}
+[data-theme="dark"] .sf-pop-shadow svg {
+  fill: #000;
+}
+[data-theme="dark"] .sf-pop-name {
+  color: #ece6da;
+}
+[data-theme="dark"] .sf-pop-name small {
+  color: #8f887d;
+}
+[data-theme="dark"] .sf-pop-layer {
+  fill: #a39a8a;
+}
+[data-theme="dark"] .sf-pop-layer:first-child {
+  fill: #ede6d7;
+}
+
+/* Light objects keep light paper and dark ink. */
+[data-theme="dark"] .sf-card {
+  --ink: #1d1b19;
+  --ink-2: #48433d;
+  --ink-3: #7a736a;
+  --paper: #f6f2ea;
+  --accent: #b23a2e;
+  color: var(--ink);
+  background: #e6e1d6;
+}
+[data-theme="dark"] .sf-slit {
+  filter: brightness(0.72) drop-shadow(0 1px 0.8px rgba(0, 0, 0, 0.5));
+}
+[data-theme="dark"] :is(.sf-slit-bl, .sf-slit-br) {
+  filter: brightness(0.72) drop-shadow(0 -0.6px 0.8px rgba(0, 0, 0, 0.45));
+}
+
+/* For Mom, at night. */
+[data-theme="dark"] .sf-sheet.sf-paper-rice {
+  background-color: #171923;
+  background-image: linear-gradient(172deg, rgba(160, 175, 255, 0.05), rgba(255, 255, 255, 0) 30%), var(--tex-rice-dark);
+}
+[data-theme="dark"] .sf-paper-rice {
+  --ink: #efe8da;
+  --ink-2: #c8c1b4;
+  --ink-3: #9c97a6;
+}
+[data-theme="dark"] .sf-mom-verse {
+  color: #f1e6cf;
+}
+[data-theme="dark"] .sf-mom-poet {
+  color: #cdbd9f;
+}
+[data-theme="dark"] .sf-plum-ink {
+  fill: #d9cfbe;
+}
+[data-theme="dark"] .sf-moon {
+  filter: drop-shadow(0 0 16px rgba(246, 214, 140, 0.45)) drop-shadow(0 0 60px rgba(246, 214, 140, 0.22));
+}
+[data-theme="dark"] .sf-papercut {
+  filter: drop-shadow(0 0 12px rgba(255, 112, 60, 0.42)) drop-shadow(1px 2px 1.2px rgba(0, 0, 0, 0.5));
+}
+
+/* Switching paper: a short crossfade where the browser supports it. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease;
+}
