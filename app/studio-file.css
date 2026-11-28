@@ -2728,7 +2728,6 @@ html[data-theme="dark"] {
   --wheel-r: 330px;
   --wheel-paper: #fbf8f1;
   --wheel-shade: rgba(40, 28, 12, 0.3);
-  --wheel-frame: rgba(29, 27, 25, 0.38);
   display: none;
 }
 @media (max-width: 759px) {
@@ -2838,8 +2837,9 @@ html[data-theme="dark"] {
 .sf-wheel-shade {
   pointer-events: none;
 }
-/* The window over the rim, and the red index above it. */
+/* The red index marks the section you're in. The frame round it only shows for keyboard focus. */
 .sf-wheel-window {
+  display: none;
   position: absolute;
   left: 50%;
   top: 14px;
@@ -2847,9 +2847,7 @@ html[data-theme="dark"] {
   height: 40px;
   margin-left: -64px;
   pointer-events: none;
-  border: 1.5px solid var(--wheel-frame);
   border-radius: 9px;
-  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.22);
 }
 .sf-wheel-index {
   position: absolute;
@@ -2863,6 +2861,7 @@ html[data-theme="dark"] {
   clip-path: polygon(0 0, 100% 0, 50% 100%);
 }
 .sf-wheel:focus-visible .sf-wheel-window {
+  display: block;
   border: 2px solid var(--accent);
 }
 /* While turning: the section in the window, written out above the wheel. */
@@ -2918,7 +2917,6 @@ html[data-theme="dark"] {
 [data-theme="dark"] .sf-wheel {
   --wheel-paper: #2b2926;
   --wheel-shade: rgba(0, 0, 0, 0.5);
-  --wheel-frame: rgba(236, 230, 218, 0.4);
 }
 [data-theme="dark"] .sf-wheel-disc {
   box-shadow:
