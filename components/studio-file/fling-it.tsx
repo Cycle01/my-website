@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react"
 import { Print } from "@/components/studio-file/props"
 import { Ext, Facts, Sheet } from "@/components/studio-file/sheet"
+import { policyHref } from "@/lib/privacy"
 import { fling } from "@/lib/studio-file"
 
 const TILT = [-1.6, 0.8, -0.6, 1.2, -1]
@@ -22,6 +23,9 @@ export function FlingItSheet() {
                   {l.label}
                 </Ext>
               ))}
+              <a className="sf-btn sf-btn-quiet" href={policyHref("fling-it")}>
+                Privacy policy
+              </a>
             </p>
           )}
         </div>
