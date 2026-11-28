@@ -66,6 +66,10 @@ export default function StudioFilePage() {
         </p>
         <p>
           © {new Date().getFullYear()} Cycle&apos;s Studios ·{" "}
+          <a href={asset("/privacy/")} className="sf-link">
+            Privacy policies
+          </a>{" "}
+          ·{" "}
           <a href="#top" className="sf-link">
             Back to top ↑
           </a>
