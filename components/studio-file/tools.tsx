@@ -1,5 +1,6 @@
 import { Print } from "@/components/studio-file/props"
 import { Ext, Sheet } from "@/components/studio-file/sheet"
+import { policyBySlug, policyHref } from "@/lib/privacy"
 import { tools } from "@/lib/studio-file"
 import type { Extension } from "@/lib/projects"
 
@@ -41,6 +42,14 @@ export function ToolsSheet() {
               </ul>
               <p>
                 <Ext href={x.link}>Get it on the Chrome Web Store</Ext>
+                {policyBySlug(x.slug) && (
+                  <>
+                    {" · "}
+                    <a className="sf-link" href={policyHref(x.slug)}>
+                      Privacy policy
+                    </a>
+                  </>
+                )}
               </p>
             </div>
             {x.screenshots.length > 0 && <Shots x={x} />}
