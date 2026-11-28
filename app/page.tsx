@@ -14,6 +14,7 @@ import { NotesSheet } from "@/components/studio-file/notes"
 import { NowSheet } from "@/components/studio-file/now"
 import { PhotosSheet } from "@/components/studio-file/photos"
 import { PropDefs } from "@/components/studio-file/props"
+import { SectionWheel } from "@/components/studio-file/section-wheel"
 import { ToolsSheet } from "@/components/studio-file/tools"
 import { asset } from "@/lib/asset"
 import { forMom } from "@/lib/studio-file"
@@ -41,6 +42,7 @@ export default function StudioFilePage() {
         Skip to the first section
       </a>
       <TabStrip />
+      <SectionWheel />
 
       <main id="main">
         {/* The first page slides over the cover; they share this box so the cover only waits while it does. */}
