@@ -2717,3 +2717,220 @@ html[data-theme="dark"] {
   animation-duration: 0.45s;
   animation-timing-function: ease;
 }
+
+/* ── The section wheel (phones) ───────────────────────────────────────────────
+   On phones the tab row gives way to a paper wheel chart along the bottom
+   edge: every section printed around the rim, the one in the window is where
+   you are. Its centre sits far below the screen; --wheel-r is set in script
+   so the curve looks the same on every phone width. */
+
+.sf-wheel {
+  --wheel-r: 330px;
+  --wheel-paper: #fbf8f1;
+  --wheel-shade: rgba(40, 28, 12, 0.3);
+  --wheel-frame: rgba(29, 27, 25, 0.38);
+  display: none;
+}
+@media (max-width: 759px) {
+  .sf-strip ol {
+    display: none;
+  }
+  /* With the tab row gone, the studio's name has room again. */
+  .sf-strip-home span {
+    display: inline;
+    font-size: 18px;
+  }
+  .sf-theme {
+    margin: 0 6px 0 auto;
+  }
+  .sf-end {
+    padding-bottom: 160px;
+  }
+  .sf-wheel {
+    display: block;
+    position: fixed;
+    z-index: 45;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 96px;
+    pointer-events: none;
+    outline: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+.sf-wheel-lift {
+  position: absolute;
+  inset: 0;
+}
+.sf-wheel.is-held .sf-wheel-lift {
+  transform: translateY(-5px);
+}
+.sf-wheel-disc,
+.sf-wheel-shade {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  width: calc(var(--wheel-r) * 2);
+  height: calc(var(--wheel-r) * 2);
+  margin-left: calc(var(--wheel-r) * -1);
+  border-radius: 50%;
+}
+.sf-wheel-disc {
+  pointer-events: auto;
+  touch-action: none;
+  cursor: grab;
+  background-color: var(--wheel-paper);
+  background-image: var(--tex-paper);
+  background-size: 768px 768px;
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 -6px 18px -6px rgba(50, 35, 15, 0.45),
+    0 -1px 2px rgba(0, 0, 0, 0.18);
+  will-change: transform;
+}
+.sf-wheel.is-held .sf-wheel-disc {
+  cursor: grabbing;
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.35),
+    0 -12px 26px -8px rgba(50, 35, 15, 0.5),
+    0 -1px 3px rgba(0, 0, 0, 0.22);
+}
+.sf-wheel-disc svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  color: var(--ink);
+}
+.sf-wheel-name {
+  font: 760 16px var(--f-head);
+  letter-spacing: 0.03em;
+}
+.sf-wheel-no {
+  font: 650 11px var(--f-head);
+  letter-spacing: 0.12em;
+  fill: var(--ink-3);
+}
+.sf-wheel-tick {
+  stroke: currentColor;
+  stroke-opacity: 0.35;
+  stroke-width: 1;
+}
+.sf-wheel-tick.is-major {
+  stroke-opacity: 0.5;
+  stroke-width: 1.2;
+}
+.sf-wheel-ring {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.25;
+  stroke-width: 1;
+}
+.sf-wheel-rim {
+  fill: none;
+  stroke: #000;
+  stroke-opacity: 0.16;
+  stroke-width: 1.5;
+}
+.sf-wheel-shade {
+  pointer-events: none;
+}
+/* The window over the rim, and the red index above it. */
+.sf-wheel-window {
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  width: 128px;
+  height: 40px;
+  margin-left: -64px;
+  pointer-events: none;
+  border: 1.5px solid var(--wheel-frame);
+  border-radius: 9px;
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.22);
+}
+.sf-wheel-index {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  width: 12px;
+  height: 9px;
+  margin-left: -6px;
+  pointer-events: none;
+  background: var(--accent);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.sf-wheel:focus-visible .sf-wheel-window {
+  border: 2px solid var(--accent);
+}
+/* While turning: the section in the window, written out above the wheel. */
+.sf-wheel-cap {
+  position: absolute;
+  left: 50%;
+  bottom: 104px;
+  width: max-content;
+  max-width: min(300px, calc(100vw - 32px));
+  margin: 0;
+  padding: 9px 14px 10px;
+  border-radius: 7px;
+  pointer-events: none;
+  opacity: 0;
+  transform: translate(-50%, 6px);
+  background: var(--wheel-paper);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.12),
+    0 8px 20px -8px rgba(50, 35, 15, 0.45);
+}
+.sf-wheel.is-showing .sf-wheel-cap {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.sf-wheel-cap b {
+  display: block;
+  font: 800 20px/1.05 var(--f-head);
+}
+.sf-wheel-cap b::before {
+  content: attr(data-no);
+  margin-right: 7px;
+  font-size: 12px;
+  font-weight: 650;
+  letter-spacing: 0.1em;
+  vertical-align: 2px;
+  color: var(--ink-3);
+}
+.sf-wheel-cap span {
+  display: block;
+  margin-top: 3px;
+  font: italic 400 15px/1.25 var(--f-head);
+  color: var(--ink-2);
+}
+[data-motion="on"] .sf-wheel-lift {
+  transition: transform 0.28s var(--ease);
+}
+[data-motion="on"] .sf-wheel-cap {
+  transition:
+    opacity 0.2s,
+    transform 0.25s var(--ease);
+}
+[data-theme="dark"] .sf-wheel {
+  --wheel-paper: #2b2926;
+  --wheel-shade: rgba(0, 0, 0, 0.5);
+  --wheel-frame: rgba(236, 230, 218, 0.4);
+}
+[data-theme="dark"] .sf-wheel-disc {
+  box-shadow:
+    0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 -8px 20px -6px rgba(0, 0, 0, 0.7),
+    0 -1px 2px rgba(0, 0, 0, 0.5);
+}
+[data-theme="dark"] .sf-wheel-rim {
+  stroke-opacity: 0.5;
+}
+[data-theme="dark"] .sf-wheel-cap {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.5),
+    0 10px 24px -8px rgba(0, 0, 0, 0.7);
+}
