@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react"
 import { Ext, Sheet } from "@/components/studio-file/sheet"
 import { asset } from "@/lib/asset"
 import { fling, inTheWorks, ledger, sectionInfo } from "@/lib/studio-file"
@@ -24,25 +25,34 @@ export function GamesSheet() {
       <p className="sf-intro">Everything I&apos;ve released so far.</p>
 
       <ul className="sf-cards">
-        {/* The newest release, on mobile: three of its screens side by side. */}
+        {/* The newest release, on mobile: three of its screens side by side. It has
+            a page of its own, behind the divider that rises from the card. */}
         {fling.storeLinks[0] && (
-          <li className="sf-gcard">
-            <a className="sf-gcard-art is-phones" href={fling.storeLinks[0].href} target="_blank" rel="noopener noreferrer" tabIndex={-1} aria-hidden="true">
-              {[0, 2, 3].map((i) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img key={i} src={fling.screenshots[i].src} alt="" width={720} height={1280} loading="lazy" decoding="async" />
-              ))}
+          <li className="sf-gcard-wrap" id="fling-it">
+            <a className="sf-pagetab" href={asset("/fling-it/")} style={{ "--tab": "#e2c255", "--tab-ink": "#1f1c19" } as CSSProperties}>
+              Open its page<span className="sf-sr">: Fling It</span> <span aria-hidden="true">→</span>
             </a>
-            <div className="sf-gcard-body">
-              <p className="sf-gcard-meta">2026 · Mobile · Android</p>
-              <h3>Fling It</h3>
-              <p className="sf-gcard-note">Out now on Google Play</p>
-              <p className="sf-gcard-text">{fling.intro[0]}</p>
-              <p className="sf-gcard-foot">
-                <Ext href={fling.storeLinks[0].href} className="sf-btn sf-btn-small">
-                  {fling.storeLinks[0].label}
-                </Ext>
-              </p>
+            <div className="sf-gcard">
+              <a className="sf-gcard-art is-phones" href={asset("/fling-it/")} tabIndex={-1} aria-hidden="true">
+                {[0, 2, 3].map((i) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img key={i} src={fling.screenshots[i].src} alt="" width={720} height={1280} loading="lazy" decoding="async" />
+                ))}
+              </a>
+              <div className="sf-gcard-body">
+                <p className="sf-gcard-meta">2026 · Mobile · Android</p>
+                <h3>Fling It</h3>
+                <p className="sf-gcard-note">Out now on Google Play</p>
+                <p className="sf-gcard-text">{fling.intro[0]}</p>
+                <p className="sf-gcard-foot">
+                  <Ext href={fling.storeLinks[0].href} className="sf-btn sf-btn-small">
+                    {fling.storeLinks[0].label}
+                  </Ext>
+                  <a className="sf-btn sf-btn-small sf-btn-quiet sf-pagebtn" href={asset("/fling-it/")}>
+                    Open its page
+                  </a>
+                </p>
+              </div>
             </div>
           </li>
         )}
