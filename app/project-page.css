@@ -1,0 +1,1281 @@
+/*
+  Project pages: a project with a page of its own (StageFlow, Fling It), kept
+  as a smaller file of the same paper. Everything from the studio file applies
+  (this sheet loads after it); here are the parts only these pages have: the
+  way back in the strip, the phones with the app or the game inside them and
+  their index flags, and each project's own sections.
+*/
+
+/* ── The file ───────────────────────────────────────────────────────────── */
+
+.sf-project .sf-titleblock h1 {
+  margin: 0;
+  font: 800 clamp(52px, 6.4vw, 100px)/0.86 var(--f-head);
+  letter-spacing: -0.018em;
+}
+.sf-crumb {
+  flex: none;
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px 7px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  color: var(--ink-2);
+  font: 600 15px/1 var(--f-head);
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
+}
+.sf-crumb:hover {
+  color: var(--accent);
+  border-color: currentColor;
+}
+/* The first page starts right under the strip: its divider is the lit tab up there. */
+.sf-project .sf-project-sheet:first-of-type {
+  padding-top: clamp(44px, 7vh, 76px);
+}
+.sf-project .sf-project-sheet:first-of-type .sf-divtab {
+  display: none;
+}
+.sf-project-lead {
+  max-width: 34em;
+  font-size: clamp(19px, 1.55vw, 22px);
+  line-height: 1.5;
+}
+.sf-project-lead + .sf-project-lead {
+  color: var(--ink-2);
+}
+
+/* StageFlow writes in its own pink. */
+.sf-project-stageflow {
+  --accent: #b8336f;
+}
+[data-theme="dark"] .sf-project-stageflow {
+  --accent: #ff8cc6;
+}
+
+/* ── The first page: the words, and the phone ───────────────────────────── */
+
+.sf-project-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: clamp(36px, 5vw, 72px);
+  align-items: start;
+}
+.sf-project-text .sf-actions {
+  margin: 28px 0 8px !important;
+}
+.sf-project-text .sf-facts {
+  margin-top: 34px;
+  max-width: 34em;
+}
+.sf-project-mark {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 22px !important;
+}
+.sf-project-mark img {
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.12),
+    0 6px 14px -6px rgba(60, 20, 50, 0.55);
+}
+.sf-project-mark .sf-gcard-meta {
+  margin: 0 !important;
+}
+
+/* ── Phones ──────────────────────────────────────────────────────────────
+   Drawn at the phone's own size in points and scaled with --zoom, so the live
+   app inside gets exactly an iPhone's width. --u is one point on the page. */
+
+.sf-device-wrap {
+  --zoom: 0.86;
+  --u: calc(var(--zoom) * 1px);
+  --app-top: linear-gradient(90deg, #171015 0%, #2b1722 25%, #472535 50%, #4f283a 72%, #3f1f2c 100%);
+  margin: 0;
+}
+.sf-device-row {
+  display: flex;
+  align-items: flex-start;
+}
+.sf-device-wrap figcaption {
+  width: calc(416 * var(--u));
+  margin-top: 16px;
+  font: italic 400 17px/1.45 var(--f-body);
+  color: var(--ink-2);
+  text-align: center;
+  text-wrap: balance;
+}
+.sf-device-wrap.is-game figcaption {
+  width: calc(388 * var(--u));
+  font-size: 21px;
+}
+
+/* The iPhone: a titanium band, black glass, the island, and the screen. */
+.sf-iphone {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: calc(416 * var(--u));
+  height: calc(870 * var(--u));
+  padding: calc(4 * var(--u));
+  border-radius: calc(68 * var(--u));
+  background: linear-gradient(150deg, #a6a29c 0%, #5b5853 18%, #8d8984 40%, #46433f 64%, #9c9892 86%, #5e5b57 100%);
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.5),
+    0 2px 3px rgba(0, 0, 0, 0.18),
+    0 22px 34px -14px rgba(40, 20, 30, 0.45),
+    0 56px 70px -38px rgba(40, 20, 30, 0.55);
+}
+.sf-iphone-screen {
+  position: relative;
+  height: 100%;
+  padding: calc(9 * var(--u));
+  border-radius: calc(64 * var(--u));
+  background: #060507;
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, 0.08);
+}
+.sf-iphone-view {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(55 * var(--u));
+  /* The top of the app's own header, carried up behind the island. */
+  background: var(--app-top);
+  /* Rounded corners clip the iframe and video too, in every browser. */
+  isolation: isolate;
+  transform: translateZ(0);
+}
+.sf-iphone-view [hidden] {
+  display: none !important;
+}
+.sf-iphone-island {
+  position: absolute;
+  z-index: 3;
+  top: calc(20 * var(--u));
+  left: 50%;
+  width: calc(124 * var(--u));
+  height: calc(36 * var(--u));
+  margin-left: calc(-62 * var(--u));
+  border-radius: calc(18 * var(--u));
+  background: #000;
+  box-shadow: inset 0 0 0 calc(1 * var(--u)) rgba(255, 255, 255, 0.04);
+}
+.sf-iphone-island::after {
+  /* The front camera, a darker lens at the right end of the island. */
+  content: "";
+  position: absolute;
+  top: calc(11 * var(--u));
+  right: calc(13 * var(--u));
+  width: calc(14 * var(--u));
+  height: calc(14 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2b3140 0 18%, #0d0f14 40%, #050506 70%);
+}
+.sf-iphone-home {
+  position: absolute;
+  z-index: 3;
+  bottom: calc(17 * var(--u));
+  left: 50%;
+  width: calc(134 * var(--u));
+  height: calc(5 * var(--u));
+  margin-left: calc(-67 * var(--u));
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.78);
+  pointer-events: none;
+}
+/* The app starts just under the top edge: its header clears the island, and its
+   background runs up behind it, the way a full-screen app does. */
+.sf-iphone-still,
+.sf-iphone-frame {
+  position: absolute;
+  left: 0;
+  top: calc(18 * var(--u));
+}
+.sf-iphone-view::after {
+  /* The seam between that strip and the app, softened for the app's other tabs. */
+  content: "";
+  position: absolute;
+  z-index: 2;
+  inset: 0 0 auto;
+  height: calc(30 * var(--u));
+  background: var(--app-top);
+  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
+  mask-image: linear-gradient(180deg, #000 55%, transparent);
+  pointer-events: none;
+}
+.sf-iphone-still {
+  width: 100%;
+  height: calc(826 * var(--u));
+  object-fit: cover;
+  object-position: 50% 0;
+}
+.sf-iphone-frame {
+  width: 390px;
+  height: 826px;
+  border: 0;
+  background: #180a17;
+  transform: scale(var(--zoom));
+  transform-origin: 0 0;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.sf-iphone-frame.is-ready {
+  opacity: 1;
+}
+/* On a phone: the still, and a way into the real app. */
+.sf-iphone-try {
+  position: absolute;
+  z-index: 3;
+  left: 50%;
+  bottom: calc(96 * var(--u));
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 18px 11px 16px;
+  border-radius: 999px;
+  background: #ff9acb;
+  color: #2a0a1f;
+  font: 700 16px/1 var(--f-head);
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  text-decoration: none;
+  transform: translateX(-50%);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.25) inset,
+    0 10px 24px -6px rgba(0, 0, 0, 0.6),
+    0 0 30px rgba(255, 154, 203, 0.45);
+}
+.sf-live-dot {
+  flex: none;
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 7px 1px 0;
+  border-radius: 50%;
+  background: #d6264f;
+  box-shadow: 0 0 0 2px rgba(214, 38, 79, 0.2);
+  vertical-align: 1px;
+  animation: sf-live 2.4s ease-in-out infinite;
+}
+.sf-iphone-try .sf-live-dot {
+  margin: 0;
+}
+@keyframes sf-live {
+  50% {
+    opacity: 0.35;
+  }
+}
+@media (min-width: 760px) {
+  .sf-iphone-try {
+    display: none;
+  }
+}
+.sf-iphone-key {
+  position: absolute;
+  z-index: -1;
+  width: calc(4 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: linear-gradient(90deg, #4c4945, #a29e98 45%, #5d5a56);
+}
+.sf-iphone-key.is-action,
+.sf-iphone-key.is-up,
+.sf-iphone-key.is-down {
+  left: calc(-3 * var(--u));
+}
+.sf-iphone-key.is-action {
+  top: calc(150 * var(--u));
+  height: calc(34 * var(--u));
+}
+.sf-iphone-key.is-up {
+  top: calc(214 * var(--u));
+  height: calc(64 * var(--u));
+}
+.sf-iphone-key.is-down {
+  top: calc(292 * var(--u));
+  height: calc(64 * var(--u));
+}
+.sf-iphone-key.is-power {
+  right: calc(-3 * var(--u));
+  top: calc(240 * var(--u));
+  height: calc(102 * var(--u));
+}
+
+/* The Android phone for Fling It: a 16:9 screen, as the game was captured, between two speaker grilles. */
+.sf-android {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  width: calc(388 * var(--u));
+  height: calc(782 * var(--u));
+  border-radius: calc(48 * var(--u));
+  background: linear-gradient(160deg, #2c2d33, #111216 30%, #0c0d10 70%, #26272c);
+  box-shadow:
+    inset 0 0 0 calc(2 * var(--u)) #3a3b42,
+    inset 0 0 0 calc(5 * var(--u)) #0b0c0f,
+    0 0 0 0.5px rgba(0, 0, 0, 0.5),
+    0 2px 3px rgba(0, 0, 0, 0.18),
+    0 22px 34px -14px rgba(20, 22, 40, 0.45),
+    0 56px 70px -38px rgba(20, 22, 40, 0.55);
+}
+.sf-android-screen {
+  position: absolute;
+  top: calc(71 * var(--u));
+  left: calc(14 * var(--u));
+  width: calc(360 * var(--u));
+  height: calc(640 * var(--u));
+  overflow: hidden;
+  border-radius: calc(4 * var(--u));
+  background: #05060a;
+  touch-action: pan-y;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.sf-android-screen:active {
+  cursor: grabbing;
+}
+.sf-android-track {
+  display: flex;
+  height: 100%;
+  transform: translateX(calc(var(--at, 0) * -100% + var(--drag, 0px)));
+  transition: transform 0.55s var(--ease-out);
+}
+.sf-android-track.is-dragging {
+  transition: none;
+}
+.sf-android-track img {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.sf-android-speaker {
+  position: absolute;
+  left: 50%;
+  top: calc(32 * var(--u));
+  width: calc(78 * var(--u));
+  height: calc(7 * var(--u));
+  margin-left: calc(-39 * var(--u));
+  border-radius: calc(4 * var(--u));
+  background: repeating-linear-gradient(90deg, #050508 0 calc(2 * var(--u)), #1d1e24 calc(2 * var(--u)) calc(4 * var(--u)));
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.8);
+}
+.sf-android-speaker.is-bottom {
+  top: auto;
+  bottom: calc(32 * var(--u));
+}
+.sf-android-cam {
+  position: absolute;
+  top: calc(29 * var(--u));
+  left: calc(96 * var(--u));
+  width: calc(13 * var(--u));
+  height: calc(13 * var(--u));
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2f3646 0 20%, #0c0e13 45%, #050507 72%);
+  box-shadow: 0 0 0 calc(2 * var(--u)) #16171c;
+}
+.sf-android-key {
+  position: absolute;
+  z-index: -1;
+  right: calc(-3 * var(--u));
+  width: calc(4 * var(--u));
+  border-radius: calc(2 * var(--u));
+  background: linear-gradient(90deg, #222328, #4a4b52 50%, #1b1c20);
+}
+.sf-android-key.is-power {
+  top: calc(176 * var(--u));
+  height: calc(58 * var(--u));
+}
+.sf-android-key.is-volume {
+  top: calc(262 * var(--u));
+  height: calc(112 * var(--u));
+}
+
+/* ── Index flags stuck to the side of the phone ──────────────────────────
+   Pick one and it's pulled out a little further, the way you'd mark it. */
+
+.sf-flags {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin: calc(96 * var(--u)) 0 0 -14px;
+  padding: 0;
+  list-style: none;
+}
+.sf-flag {
+  --flag: #ffc4e1;
+  --flag-ink: #2a0a1f;
+  display: block;
+  min-width: 104px;
+  padding: 9px 14px 8px 26px;
+  border: 0;
+  border-radius: 0 4px 4px 0;
+  background: var(--flag);
+  color: var(--flag-ink);
+  font: 700 15px/1.1 var(--f-head);
+  letter-spacing: 0.03em;
+  text-align: left;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 1.5px rgba(40, 20, 30, 0.22),
+    0 4px 8px -4px rgba(40, 20, 30, 0.3);
+  filter: saturate(0.85);
+  transform: translateX(0);
+  transition:
+    transform 0.55s cubic-bezier(0.3, 1.55, 0.5, 1),
+    filter 0.25s;
+}
+.sf-flag:hover {
+  transform: translateX(5px);
+  filter: none;
+}
+.sf-flag[aria-pressed="true"] {
+  transform: translateX(16px);
+  filter: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 1px 2px rgba(40, 20, 30, 0.28),
+    0 8px 14px -6px rgba(40, 20, 30, 0.4);
+}
+.sf-flag:focus-visible {
+  outline-offset: 2px;
+}
+/* StageFlow keeps one flag: the live app. Pressed while it runs; press it to start over. */
+.sf-flags-live {
+  margin-top: calc(120 * var(--u));
+}
+.sf-flags-live .sf-flag {
+  --flag: #ff9acb;
+  --flag-ink: #2a0a1f;
+  padding: 12px 16px 11px 26px;
+  font-size: 16.5px;
+}
+/* Fling It's flags in the game's colours. */
+.is-game .sf-flags li:nth-child(1) .sf-flag {
+  --flag: #e2c255;
+  --flag-ink: #1f1c19;
+}
+.is-game .sf-flags li:nth-child(2) .sf-flag {
+  --flag: #7cc6d6;
+  --flag-ink: #10222a;
+}
+.is-game .sf-flags li:nth-child(3) .sf-flag {
+  --flag: #2f3d6b;
+  --flag-ink: #eef2ff;
+}
+.is-game .sf-flags li:nth-child(4) .sf-flag {
+  --flag: #b7d65a;
+  --flag-ink: #1b2410;
+}
+.is-game .sf-flags li:nth-child(5) .sf-flag {
+  --flag: #a48be0;
+  --flag-ink: #170f2b;
+}
+
+/* ── StageFlow's own look, from its deck ──────────────────────────────────
+   The wordmark with FLOW in pink, the words the deck sets in pink, and the
+   small coloured chips on its cards. */
+
+.sf-wordmark {
+  text-transform: uppercase;
+  letter-spacing: -0.008em;
+}
+.sf-hl {
+  color: var(--accent);
+}
+.sf-chip-line {
+  margin: 0 0 12px !important;
+  line-height: 1;
+}
+.sf-chip {
+  display: inline-block;
+  padding: 5px 8px 4px;
+  border-radius: 4px;
+  background: var(--chip, #ff9acb);
+  color: #1c0f17;
+  font: 700 12.5px/1 var(--f-head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+/* ── StageFlow · 02 The problem ─────────────────────────────────────────── */
+
+.sf-problems {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.sf-problems li {
+  padding: 20px 20px 22px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 0 0 1px rgba(80, 60, 30, 0.12),
+    0 12px 24px -18px rgba(40, 28, 10, 0.5);
+}
+.sf-problems h3 {
+  margin: 0 0 10px;
+  font: 800 25px/1.04 var(--f-head);
+  letter-spacing: -0.005em;
+}
+.sf-problems p:not([class]) {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+[data-theme="dark"] .sf-problems li {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 12px 24px -14px rgba(0, 0, 0, 0.8);
+}
+
+/* ── StageFlow · 06 the architecture slide, printed ─────────────────────── */
+
+.sf-arch-print {
+  margin: 0 0 52px;
+}
+.sf-arch-print .sf-print-photo {
+  padding: 8px;
+}
+
+/* ── StageFlow · 03 For the crowd ───────────────────────────────────────── */
+
+.sf-features {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 56px 56px;
+}
+.sf-features li {
+  display: grid;
+  grid-template-columns: clamp(130px, 13vw, 168px) minmax(0, 1fr);
+  gap: 28px;
+  align-items: start;
+}
+.sf-feature-print .sf-print-photo {
+  padding: 5px;
+}
+.sf-feature-text .sf-label-sm {
+  margin-bottom: 8px !important;
+}
+.sf-feature-text h3 {
+  margin: 0 0 10px;
+  font: 800 28px/1.02 var(--f-head);
+  letter-spacing: -0.005em;
+}
+.sf-feature-text p:not([class]) {
+  font-size: 18px;
+  line-height: 1.5;
+}
+.sf-feature-text p:not([class]) + p:not([class]) {
+  color: var(--ink-2);
+}
+
+/* ── StageFlow · 04 For the organizer ───────────────────────────────────── */
+
+.sf-org {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+}
+.sf-org li {
+  padding: 22px 26px 18px 0;
+  border-bottom: 1px solid var(--rule);
+}
+.sf-org li:not(:nth-child(3n + 1)) {
+  padding-left: 26px;
+  border-left: 1px solid var(--rule);
+}
+.sf-org h3 {
+  margin: 6px 0 8px;
+  font: 700 24px/1.08 var(--f-head);
+}
+.sf-org p:not([class]) {
+  font-size: 17.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.sf-org-note {
+  max-width: 40em;
+  margin-top: 30px !important;
+  font: italic 400 20px/1.5 var(--f-body);
+  color: var(--ink-2);
+}
+
+/* ── StageFlow · 05 Mesh ────────────────────────────────────────────────── */
+
+.sf-mesh-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 48px;
+  align-items: start;
+}
+.sf-mesh-results {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.sf-mesh-results li {
+  padding: 18px 18px 16px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.45);
+  box-shadow:
+    0 0 0 1px rgba(80, 60, 30, 0.12),
+    0 10px 20px -16px rgba(40, 28, 10, 0.45);
+}
+.sf-mesh-results b {
+  display: block;
+  font: 800 76px/0.85 var(--f-head);
+  letter-spacing: -0.02em;
+  color: var(--accent);
+}
+.sf-mesh-results small {
+  font-size: 30px;
+  letter-spacing: 0;
+}
+.sf-mesh-results span {
+  display: block;
+  margin-top: 10px;
+  font-size: 16.5px;
+  line-height: 1.4;
+  color: var(--ink-2);
+}
+.sf-mesh-note {
+  max-width: 52em;
+  font-size: 15.5px !important;
+  line-height: 1.5;
+  color: var(--ink-3);
+}
+.sf-mesh-safety {
+  list-style: none;
+  margin: 34px 0 10px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.sf-mesh-safety li {
+  padding-top: 14px;
+  border-top: 3px solid var(--tab);
+}
+.sf-mesh-safety h3 {
+  margin: 0 0 6px;
+  font: 700 21px/1.15 var(--f-head);
+}
+.sf-mesh-safety p:not([class]) {
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+
+/* The demo: the park at night on the left, its controls on the paper beside it. */
+.sf-mesh {
+  margin-top: 64px;
+  padding-top: 44px;
+  border-top: 1px solid var(--rule);
+}
+.sf-mesh-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+}
+.sf-mesh-title {
+  margin: 4px 0 0;
+  font: 800 clamp(30px, 3vw, 42px)/1 var(--f-head);
+  letter-spacing: -0.01em;
+}
+.sf-mesh-lead {
+  max-width: 44em;
+  margin: 14px 0 26px !important;
+  font-size: 19px;
+  color: var(--ink-2);
+}
+.sf-seg {
+  display: inline-flex;
+  gap: 0;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+}
+.sf-seg button {
+  flex: 1;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink-2);
+  font: 700 13.5px/1 var(--f-head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+.sf-seg button:hover {
+  color: var(--ink);
+}
+.sf-seg button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--paper);
+}
+.sf-mesh-demo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 28px;
+  align-items: start;
+}
+.sf-mesh-map {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+  background: radial-gradient(120% 90% at 70% 45%, #1d0c1b, #0d060c 70%);
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    0 2px 3px rgba(0, 0, 0, 0.12),
+    0 24px 40px -22px rgba(40, 20, 30, 0.6);
+}
+.sf-mesh-map canvas {
+  display: block;
+  width: 100%;
+  aspect-ratio: 5 / 3;
+  cursor: crosshair;
+  touch-action: manipulation;
+}
+.sf-mesh-hint {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 12px;
+  margin: 0 !important;
+  font-size: 14px;
+  color: #b993a9;
+  pointer-events: none;
+}
+.sf-mesh-tip {
+  position: absolute;
+  display: none;
+  padding: 7px 10px;
+  border-radius: 4px;
+  background: rgba(30, 14, 27, 0.95);
+  color: #d3b3c7;
+  font-size: 13.5px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translate(-50%, calc(-100% - 14px));
+}
+.sf-mesh-tip b {
+  display: block;
+  font-weight: 600;
+  color: #fff4fa;
+}
+.sf-mesh-panel {
+  border-top: 1px solid var(--rule);
+}
+.sf-mesh-sec {
+  padding: 14px 0 16px;
+  border-bottom: 1px solid var(--rule);
+}
+.sf-mesh-sec .sf-seg {
+  display: flex;
+}
+.sf-mesh-lbl {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 10px !important;
+  font: 600 13px/1.3 var(--f-head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+}
+.sf-mesh-lbl b {
+  font-weight: 600;
+  color: var(--ink);
+}
+.sf-mesh-pct {
+  margin: 0 !important;
+  font: 800 64px/0.95 var(--f-head);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.sf-mesh-sub {
+  margin: 4px 0 0 !important;
+  font-size: 15.5px;
+  color: var(--ink-2);
+}
+.sf-mesh-bar {
+  height: 3px;
+  margin: 14px 0 12px;
+  overflow: hidden;
+  background: var(--rule);
+}
+.sf-mesh-bar i {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.3s;
+}
+.sf-mesh-status {
+  min-height: 46px;
+  margin: 0 0 12px !important;
+  font-size: 15.5px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.sf-mesh-sec .sf-actions {
+  margin: 0 !important;
+  gap: 8px;
+}
+.sf-mesh-hist {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 60px;
+}
+.sf-mesh-hist i {
+  flex: 1;
+  min-height: 2px;
+  border-radius: 2px 2px 0 0;
+  background: var(--rule);
+  transition: height 0.25s;
+}
+/* The hop colours are made for the night map; on light paper they need more ink. */
+html:not([data-theme="dark"]) .sf-mesh-hist i {
+  filter: brightness(0.8) saturate(1.6);
+}
+.sf-mesh-histx {
+  display: flex;
+  justify-content: space-between;
+  margin: 6px 0 0 !important;
+  font-size: 14px;
+  color: var(--ink-3);
+}
+.sf-mesh-sec input[type="range"] {
+  width: 100%;
+  margin: 0 0 12px;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.sf-mesh-pk {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--rule);
+}
+.sf-mesh-pk span {
+  padding: 7px 8px;
+  background: var(--paper);
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink-3);
+}
+.sf-mesh-pk b {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+.sf-mesh-pk .is-body {
+  background: var(--paper-2);
+}
+.sf-mesh-pk .is-body b {
+  color: var(--accent);
+}
+.sf-mesh-pkt {
+  margin: 10px 0 0 !important;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.sf-mesh-how {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+.sf-mesh-how h4 {
+  margin: 0 0 12px;
+  font: 700 24px/1.1 var(--f-head);
+}
+.sf-mesh-how p:not([class]) {
+  font-size: 17.5px;
+  line-height: 1.5;
+}
+.sf-mesh-how .sf-list li {
+  font-size: 17px;
+}
+.sf-mesh-steps {
+  margin: 0 0 16px;
+  padding-left: 22px;
+}
+.sf-mesh-steps li {
+  margin-bottom: 9px;
+  padding-left: 4px;
+  font-size: 17px;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.sf-mesh-steps li::marker {
+  font-weight: 700;
+  color: var(--accent);
+}
+.sf-mesh-leadin {
+  color: var(--ink);
+  font-style: italic;
+}
+.sf-mesh-chart {
+  display: grid;
+  gap: 12px;
+  max-width: 900px;
+  margin-bottom: 18px;
+}
+.sf-mesh-row {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr) 110px;
+  gap: 14px;
+  align-items: center;
+  font-size: 17px;
+}
+.sf-mesh-track {
+  height: 20px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: rgba(80, 60, 30, 0.08);
+}
+.sf-mesh-track i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--accent);
+}
+.sf-mesh-track i.is-never {
+  background: repeating-linear-gradient(45deg, rgba(80, 60, 30, 0.22) 0 6px, transparent 6px 12px);
+}
+.sf-mesh-val {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* ── StageFlow · 06 How it's built ──────────────────────────────────────── */
+
+.sf-built {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  gap: 56px;
+  align-items: start;
+}
+.sf-stack {
+  margin-top: 0;
+}
+.sf-stack > div {
+  grid-template-columns: minmax(8em, 26%) minmax(0, 1fr);
+  padding: 12px 0 11px;
+}
+.sf-stack dd {
+  font-size: 18px;
+  line-height: 1.45;
+}
+.sf-built-side .sf-links {
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px !important;
+}
+.sf-built-team {
+  margin: 30px 0 18px !important;
+  font-size: 20px;
+}
+
+/* ── Fling It ───────────────────────────────────────────────────────────── */
+
+.sf-project-fling {
+  --accent: #b5861b;
+}
+[data-theme="dark"] .sf-project-fling {
+  --accent: #e9c75c;
+}
+.sf-upgrades {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.62fr);
+  gap: 64px;
+  align-items: center;
+}
+/* Read down the first column, then the second. */
+.sf-upgrade-list {
+  display: grid;
+  grid-template-rows: repeat(4, auto);
+  grid-auto-flow: column;
+  column-gap: 40px;
+  max-width: 40em;
+  margin-top: 10px !important;
+}
+.sf-upgrade-list li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0 13px;
+  font: 600 clamp(22px, 2vw, 27px)/1.1 var(--f-head);
+}
+.sf-upgrade-list li::before {
+  content: none;
+}
+.sf-upgrade-list span {
+  font: 600 13px/1 var(--f-head);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.sf-upgrades .sf-print {
+  width: min(100%, 270px);
+  justify-self: center;
+}
+.sf-upgrades .sf-print-photo {
+  padding: 6px;
+}
+.sf-story-actions {
+  margin-top: 30px !important;
+}
+
+/* ── Dark paper ─────────────────────────────────────────────────────────── */
+
+[data-theme="dark"] .sf-crumb {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+[data-theme="dark"] .sf-iphone {
+  box-shadow:
+    0 0 0 0.5px rgba(0, 0, 0, 0.6),
+    0 2px 3px rgba(0, 0, 0, 0.4),
+    0 22px 34px -14px rgba(0, 0, 0, 0.8),
+    0 56px 70px -38px rgba(0, 0, 0, 0.9);
+}
+[data-theme="dark"] .sf-android {
+  box-shadow:
+    inset 0 0 0 calc(2 * var(--u)) #3a3b42,
+    inset 0 0 0 calc(5 * var(--u)) #0b0c0f,
+    0 0 0 1px rgba(255, 255, 255, 0.06),
+    0 2px 3px rgba(0, 0, 0, 0.4),
+    0 22px 34px -14px rgba(0, 0, 0, 0.8),
+    0 56px 70px -38px rgba(0, 0, 0, 0.9);
+}
+[data-theme="dark"] .sf-flag {
+  filter: saturate(0.75) brightness(0.86);
+}
+[data-theme="dark"] .sf-flag:hover,
+[data-theme="dark"] .sf-flag[aria-pressed="true"] {
+  filter: brightness(0.95);
+}
+[data-theme="dark"] .sf-mesh-results li {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 10px 20px -12px rgba(0, 0, 0, 0.8);
+}
+[data-theme="dark"] .sf-seg {
+  border-color: rgba(255, 255, 255, 0.14);
+}
+[data-theme="dark"] .sf-mesh-map {
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.07),
+    0 24px 40px -18px rgba(0, 0, 0, 0.9);
+}
+[data-theme="dark"] .sf-mesh-track {
+  background: rgba(255, 255, 255, 0.06);
+}
+[data-theme="dark"] .sf-mesh-track i.is-never {
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.16) 0 6px, transparent 6px 12px);
+}
+
+/* ── Narrower screens ───────────────────────────────────────────────────── */
+
+@media (max-width: 1260px) {
+  .sf-device-wrap {
+    --zoom: 0.8;
+  }
+  .sf-problems {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sf-crumb {
+    padding: 6px 10px;
+    font-size: 14.5px;
+  }
+}
+
+@media (max-width: 1000px) {
+  .sf-project-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sf-project-hero .sf-device-wrap {
+    justify-self: center;
+  }
+  .sf-features {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 44px;
+  }
+  .sf-org {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .sf-org li:not(:nth-child(3n + 1)) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .sf-org li:nth-child(even) {
+    padding-left: 26px;
+    border-left: 1px solid var(--rule);
+  }
+  .sf-mesh-top,
+  .sf-built,
+  .sf-upgrades {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .sf-mesh-demo {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sf-mesh-safety {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .sf-mesh-how {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 36px;
+  }
+}
+
+@media (max-width: 759px) {
+  .sf-project .sf-strip-home span {
+    display: none;
+  }
+  .sf-crumb {
+    margin-left: auto;
+  }
+  .sf-project .sf-theme {
+    margin: 0 6px 0 0;
+  }
+  .sf-project .sf-end {
+    padding-bottom: 72px;
+  }
+  .sf-project .sf-titleblock h1 {
+    font-size: clamp(44px, 12.5vw, 60px);
+  }
+  .sf-device-wrap {
+    --zoom: 0.7;
+    justify-self: center;
+  }
+  .sf-device-row {
+    flex-direction: column;
+    align-items: center;
+  }
+  /* On a phone the flags hang under the phone instead, in a few short rows. */
+  .sf-flags {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    max-width: calc(416 * var(--u) + 40px);
+    margin: 18px 0 0;
+  }
+  .sf-flag,
+  .sf-flag.is-live {
+    min-width: 0;
+    margin: 0;
+    padding: 9px 13px 8px;
+    border-radius: 4px;
+    font-size: 15px;
+  }
+  .sf-flag:hover {
+    transform: none;
+  }
+  .sf-flag[aria-pressed="true"] {
+    transform: translateY(-3px);
+  }
+  /* The live app opens in its own tab here, from the phone's screen. */
+  .sf-flags-live,
+  .is-live figcaption {
+    display: none;
+  }
+  .sf-device-wrap figcaption {
+    width: auto;
+    max-width: calc(416 * var(--u) + 40px);
+  }
+  .sf-features li {
+    grid-template-columns: 112px minmax(0, 1fr);
+    gap: 18px;
+  }
+  .sf-feature-text h3 {
+    font-size: 24px;
+  }
+  .sf-feature-text p:not([class]) {
+    font-size: 16.5px;
+  }
+  .sf-problems {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sf-org {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sf-org li:nth-child(even) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .sf-mesh-results b {
+    font-size: 60px;
+  }
+  .sf-mesh-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .sf-mesh-row {
+    grid-template-columns: 92px minmax(0, 1fr) 84px;
+    gap: 10px;
+    font-size: 15px;
+  }
+  .sf-stack > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+  .sf-upgrade-list {
+    column-gap: 22px;
+  }
+  .sf-upgrade-list li {
+    gap: 10px;
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 380px) {
+  .sf-device-wrap {
+    --zoom: 0.62;
+  }
+}
+

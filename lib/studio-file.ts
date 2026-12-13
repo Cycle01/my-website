@@ -36,10 +36,9 @@ const DARK = "#1f1c19"
 export const sections: Section[] = [
   { id: "now", tab: "Now", title: "Now building", dek: "Secrets of Sundown 2", color: "#c9503f", ink: LIGHT },
   { id: "games", tab: "Games", title: "Games", dek: "Seven released, two in the works", color: "#dd9142", ink: DARK },
-  { id: "fling-it", tab: "Fling It", title: "Fling It", dek: "My first mobile game, out now", color: "#e2c255", ink: DARK },
   { id: "stills", tab: "Photos", title: "Photos", dek: "Screenshots from my games", color: "#89a663", ink: DARK },
   { id: "archive", tab: "Archive", title: "Archive", dek: "Small things I made for fun", color: "#4f948e", ink: LIGHT },
-  { id: "jams", tab: "Jams", title: "Game jams", dek: "ROG Challenge 2024 and 2026", color: "#5c87b9", ink: LIGHT },
+  { id: "jams", tab: "Jams", title: "Game jams", dek: "ROG Challenge 2024 and 2026, HackStage 2026", color: "#5c87b9", ink: LIGHT },
   { id: "tools", tab: "Tools", title: "Tools", dek: "Chrome extensions I made for myself", color: "#8272ad", ink: LIGHT },
   { id: "about", tab: "About", title: "About", dek: "A bit about me", color: "#d08da0", ink: DARK },
   { id: "news", tab: "Notes", title: "Notes", dek: "Updates from me", color: "#a29c92", ink: DARK },

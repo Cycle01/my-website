@@ -5,7 +5,6 @@ import { ArchiveSheet } from "@/components/studio-file/archive"
 import { ContactSheet } from "@/components/studio-file/contact"
 import { FolderController } from "@/components/studio-file/controller"
 import { CoverSheet } from "@/components/studio-file/cover-sheet"
-import { FlingItSheet } from "@/components/studio-file/fling-it"
 import { TabStrip } from "@/components/studio-file/folder"
 import { ForMomSheet } from "@/components/studio-file/for-mom"
 import { GamesSheet } from "@/components/studio-file/games"
@@ -51,7 +50,6 @@ export default function StudioFilePage() {
           <NowSheet />
         </div>
         <GamesSheet />
-        <FlingItSheet />
         <PhotosSheet />
         <ArchiveSheet />
         <JamsSheet />

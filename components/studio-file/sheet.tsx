@@ -1,5 +1,5 @@
 import type { CSSProperties, ReactNode } from "react"
-import { sectionInfo } from "@/lib/studio-file"
+import { sectionInfo, sections } from "@/lib/studio-file"
 
 type Style = CSSProperties & Record<`--${string}`, string | number>
 
@@ -42,7 +42,7 @@ export function Sheet({
         id={id}
         className={`sf-sheet sf-paper-${paper} sf-s-${id}`}
         aria-labelledby={`${id}-title`}
-        style={{ "--tab": section.color, "--tab-ink": section.ink, "--slot": number - 1 } as Style}
+        style={{ "--tab": section.color, "--tab-ink": section.ink, "--slot": number - 1, "--slots": sections.length - 1 } as Style}
       >
         {decor}
         <div className="sf-inner">

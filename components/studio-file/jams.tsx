@@ -1,5 +1,8 @@
+import type { CSSProperties } from "react"
 import { Print } from "@/components/studio-file/props"
 import { Ext, Sheet } from "@/components/studio-file/sheet"
+import { asset } from "@/lib/asset"
+import { stageflow, stageflowLinks } from "@/lib/stageflow"
 import { jams, sizeOf } from "@/lib/studio-file"
 
 function Trophy() {
@@ -13,9 +16,11 @@ function Trophy() {
   )
 }
 
-/** § 6: the game jam record, one row per entry. A placing gets a trophy. */
+/** § 6: the game jam record, one row per entry. A placing gets a trophy. StageFlow, the hackathon, has a page of its own. */
 export function JamsSheet() {
   const last = jams.record.length - 1
+  const page = asset("/stageflow/")
+  const { entry } = stageflow
   return (
     <Sheet id="jams">
       {jams.intro && <p className="sf-intro">{jams.intro}</p>}
@@ -42,6 +47,32 @@ export function JamsSheet() {
             </li>
           )
         })}
+
+        {/* The hackathon: behind its cover, a divider to its own page rises when you point at it. */}
+        <li className="sf-record-project" id="stageflow">
+          <p className="sf-record-year">{stageflow.year}</p>
+          <div className="sf-record-art">
+            <a className="sf-pagetab" href={page} style={{ "--tab": "#ff9acb", "--tab-ink": "#2a0a1f" } as CSSProperties}>
+              Open its page<span className="sf-sr">: StageFlow</span> <span aria-hidden="true">→</span>
+            </a>
+            <a className="sf-record-artlink" href={page} tabIndex={-1} aria-hidden="true">
+              <Print src={entry.cover.src} alt="" width={entry.cover.width} height={entry.cover.height} rotate={-1} className="sf-record-print" />
+            </a>
+          </div>
+          <div className="sf-record-text">
+            <h3>{stageflow.title}</h3>
+            <p className="sf-label-sm">{entry.event}</p>
+            <p>{entry.text}</p>
+            <p className="sf-record-links">
+              <a className="sf-btn sf-btn-small sf-pagebtn" href={page}>
+                Open its page
+              </a>
+              <Ext href={stageflowLinks.live}>Try the live app</Ext>
+              <Ext href={stageflowLinks.code}>Code on GitHub</Ext>
+            </p>
+          </div>
+          <p className="sf-record-result is-quiet">{entry.result}</p>
+        </li>
       </ol>
     </Sheet>
   )
